@@ -1,0 +1,201 @@
+version: 1.0
+packages:
+- name: hve-core
+  version: 1.0.0
+  source: https://github.com/lilepeeps/hve-core
+  source_type: git
+  resolved: 322b746d07e2151a651707ecfc02926ca0fca6cc
+  installed_at: '2025-12-01T10:38:36.908019Z'
+  installed_for:
+  - copilot
+  files:
+    copilot:
+    - source: .github/chatmodes/ado-prd-to-wit.chatmode.md
+      installed: .github\chatmodes\hve-core\ado-prd-to-wit.chatmode.md
+      checksum: sha256:a4bae4f22823706bda86d5b6359b530dc272181b3c1146f8bb008444ced447c8
+    - source: .github/chatmodes/adr-creation.chatmode.md
+      installed: .github\chatmodes\hve-core\adr-creation.chatmode.md
+      checksum: sha256:dc28d416646ce3145504359d48e70e0cfd4dc4bee2c3c3418bbe852e502a92b0
+    - source: .github/chatmodes/gen-data-spec.chatmode.md
+      installed: .github\chatmodes\hve-core\gen-data-spec.chatmode.md
+      checksum: sha256:8b2e6c1430660b2ed49de35d04475699e4db597f906b3c915d67e788d6fc566f
+    - source: .github/chatmodes/gen-jupyter-notebook.chatmode.md
+      installed: .github\chatmodes\hve-core\gen-jupyter-notebook.chatmode.md
+      checksum: sha256:72009813ba5f9aebbccfd86f0a5fac3fe285703a8cedeeda2116305333152d2d
+    - source: .github/chatmodes/gen-streamlit-dashboard.chatmode.md
+      installed: .github\chatmodes\hve-core\gen-streamlit-dashboard.chatmode.md
+      checksum: sha256:9305160d0d322a6b3d7502076c473fe255b4b8b55a669f83279875248f3d1e2b
+    - source: .github/chatmodes/github-issue-manager.chatmode.md
+      installed: .github\chatmodes\hve-core\github-issue-manager.chatmode.md
+      checksum: sha256:4d6521f7c4637bf32e926d1b6899f2603c98d1aa0f6c8fbf2bb7cd35b7e24149
+    - source: .github/chatmodes/pr-review.chatmode.md
+      installed: .github\chatmodes\hve-core\pr-review.chatmode.md
+      checksum: sha256:3d32619006001fddf4c3d68574b8b115da6896d4f98f3c01b9ae05559e301edd
+    - source: .github/chatmodes/prd-builder.chatmode.md
+      installed: .github\chatmodes\hve-core\prd-builder.chatmode.md
+      checksum: sha256:3a9ca67692a6af04a9ecf8308508d427a13dfa08b945725d28c89010d655a909
+    - source: .github/chatmodes/prompt-builder.chatmode.md
+      installed: .github\chatmodes\hve-core\prompt-builder.chatmode.md
+      checksum: sha256:741784803bfe3b1837deb0e4f8932f062d6fa0bb1bf980d6edebc2713a1d30bf
+    - source: .github/chatmodes/security-plan-creator.chatmode.md
+      installed: .github\chatmodes\hve-core\security-plan-creator.chatmode.md
+      checksum: sha256:7a0fa9fc1847f5a6b73600e3daf5aa76ce085393223143cb960d5e99393617bb
+    - source: .github/chatmodes/task-implementor.chatmode.md
+      installed: .github\chatmodes\hve-core\task-implementor.chatmode.md
+      checksum: sha256:7b26b9de9a5a1dc995bce88af22684069edee3e0e9951dc76ab43d90bf175f7e
+    - source: .github/chatmodes/task-planner.chatmode.md
+      installed: .github\chatmodes\hve-core\task-planner.chatmode.md
+      checksum: sha256:1be5d0a4b181471e3234fab271dc757a3878c41659b68b45255f66bb81d8bb06
+    - source: .github/chatmodes/task-researcher.chatmode.md
+      installed: .github\chatmodes\hve-core\task-researcher.chatmode.md
+      checksum: sha256:c0d8625e7a3b989e9bb2464af37a901567b1b96cbbfeec1dd88a4abca2124d0c
+    - source: .github/chatmodes/test-streamlit-dashboard.chatmode.md
+      installed: .github\chatmodes\hve-core\test-streamlit-dashboard.chatmode.md
+      checksum: sha256:7e5056ce945c85f33801bafc290eac4a9b7acee1c513dde6f2e2698dfce7b89f
+    - source: .github/prompts/ado-create-pull-request.prompt.md
+      installed: .github\prompts\hve-core\ado-create-pull-request.prompt.md
+      checksum: sha256:b2bd3b20c2377c5d97c5cbc34db26dcdba45b5144d3fdd4b8e32558a427d2061
+    - source: .github/prompts/ado-get-build-info.prompt.md
+      installed: .github\prompts\hve-core\ado-get-build-info.prompt.md
+      checksum: sha256:6314d945afc10c055def6bc74d8b90b4ecb85c9f1d8024c250087375981f63c7
+    - source: .github/prompts/ado-get-my-work-items.prompt.md
+      installed: .github\prompts\hve-core\ado-get-my-work-items.prompt.md
+      checksum: sha256:d156fd2d7f0eb999caa63a8359aae6bdf7f1a1d508d22319d0a70ae7b221dc99
+    - source: .github/prompts/ado-process-my-work-items-for-task-planning.prompt.md
+      installed: .github\prompts\hve-core\ado-process-my-work-items-for-task-planning.prompt.md
+      checksum: sha256:6e9e3a51e95e68e7eac72e525ec006a593977ba916f8131341a454421467dadd
+    - source: .github/prompts/git-commit-message.prompt.md
+      installed: .github\prompts\hve-core\git-commit-message.prompt.md
+      checksum: sha256:7b674cee39118022c3491816acf48023ac4b574fe95d02475527004d112b549d
+    - source: .github/prompts/git-commit.prompt.md
+      installed: .github\prompts\hve-core\git-commit.prompt.md
+      checksum: sha256:5b1484773ab63e36be17dfe0bd6ccd7780a5e37dcd81663db501d083db0cb56f
+    - source: .github/prompts/git-merge.prompt.md
+      installed: .github\prompts\hve-core\git-merge.prompt.md
+      checksum: sha256:42d2cd099eab9bc9b6c05d13d9d3dd73ef127d93b81aff82fe8eca00cd3efe9f
+    - source: .github/prompts/git-setup.prompt.md
+      installed: .github\prompts\hve-core\git-setup.prompt.md
+      checksum: sha256:9472ac06cc0661094c2285c90575ae94acf4ec134466ab828896d5b0486385b2
+    - source: .github/prompts/github-add-issue.prompt.md
+      installed: .github\prompts\hve-core\github-add-issue.prompt.md
+      checksum: sha256:9346d407bc08a75c71189f268a25afb5b4da023291db8c539ee5510b395d86ae
+    - source: .github/prompts/pull-request.prompt.md
+      installed: .github\prompts\hve-core\pull-request.prompt.md
+      checksum: sha256:259ee5b162ab16d820991f3af2150619d3bcbf6ed579d0c28e63ab42cc62bf80
+    - source: .github/copilot-instructions.md
+      installed: .github\instructions\hve-core\copilot-instructions.md
+      checksum: sha256:fb31824c4c8221552214dc3a36912ef07e955f7de11d54bbe3ba740b65760007
+    - source: .github/instructions/ado-create-pull-request.instructions.md
+      installed: .github\instructions\hve-core\ado-create-pull-request.instructions.md
+      checksum: sha256:ae0b40673c23a57e8873a7e766eeb45f439ce387ca2554bb83f21c3c89463be2
+    - source: .github/instructions/ado-get-build-info.instructions.md
+      installed: .github\instructions\hve-core\ado-get-build-info.instructions.md
+      checksum: sha256:ca23438d089a20fc13cc670aef5717ed409e4927e115297ebaa5326da00bcb93
+    - source: .github/instructions/ado-update-wit-items.instructions.md
+      installed: .github\instructions\hve-core\ado-update-wit-items.instructions.md
+      checksum: sha256:fe4a6824412fc40fe805d3b1f8882c4cc6a84c198addcd15d9fc3ebe582bedaa
+    - source: .github/instructions/ado-wit-discovery.instructions.md
+      installed: .github\instructions\hve-core\ado-wit-discovery.instructions.md
+      checksum: sha256:5ccd50e830860d2c999619caa1db24655b2a799fca3d615d276d8ed40a34143e
+    - source: .github/instructions/ado-wit-planning.instructions.md
+      installed: .github\instructions\hve-core\ado-wit-planning.instructions.md
+      checksum: sha256:fd5c41d3a05d4e1d47946026f135305a29b6f15ef743261481a78b91e882c120
+    - source: .github/instructions/commit-message.instructions.md
+      installed: .github\instructions\hve-core\commit-message.instructions.md
+      checksum: sha256:598fce212015155c9abdeb10d9458664cb6560b35faeeebb2e69c88198ce92a6
+    - source: .github/instructions/git-merge.instructions.md
+      installed: .github\instructions\hve-core\git-merge.instructions.md
+      checksum: sha256:77655b90cd8aba46c52a91fdaf5593aae341af3d08848676eca5b59f771ff615
+    - source: .github/instructions/task-implementation.instructions.md
+      installed: .github\instructions\hve-core\task-implementation.instructions.md
+      checksum: sha256:30f12fa9142de3de1ed161b96744d4b34afeb39d2869db8d639252629c752232
+    - source: .github/instructions/bash/bash.instructions.md
+      installed: .github\instructions\hve-core\bash\bash.instructions.md
+      checksum: sha256:bc67e98e050852f3e0acad4c59bbd7bab4c514b1111fcaf29776f2afc8cfff27
+    - source: .github/instructions/bicep/bicep.instructions.md
+      installed: .github\instructions\hve-core\bicep\bicep.instructions.md
+      checksum: sha256:48a96272589d71c6a5146e3b8f96928b840cd7392f5ee3fee0713e673837ef49
+    - source: .github/instructions/csharp/csharp.instructions.md
+      installed: .github\instructions\hve-core\csharp\csharp.instructions.md
+      checksum: sha256:dcd4ae0df1b534fbcf93758010b3f98f5e87c2cd6509e8889f325c8f9895894a
+    - source: .github/instructions/csharp/csharp-tests.instructions.md
+      installed: .github\instructions\hve-core\csharp\csharp-tests.instructions.md
+      checksum: sha256:e91c679e0af0064e7a68c4fcd700ff5e17d263b80b6b80efd815b0d0d787fb0f
+    - source: .github/instructions/markdown.instructions.md
+      installed: .github\instructions\hve-core\markdown.instructions.md
+      checksum: sha256:397058b3812da1ff64eba996b3567bc5e04c74bfc9893c321ad36dba308bfaf4
+    - source: .github/instructions/python-script.instructions.md
+      installed: .github\instructions\hve-core\python-script.instructions.md
+      checksum: sha256:3a2d5ec4721fdf6aef6b09202b8a6bb339b775ba75141a727f6e7cd4e0b63e34
+    - source: .github/instructions/shell.instructions.md
+      installed: .github\instructions\hve-core\shell.instructions.md
+      checksum: sha256:b04d14df7e8aaf609904620692a9644ef7f1fb35736a82dd6803e2080e8219d1
+    - source: .github/instructions/uv-projects.instructions.md
+      installed: .github\instructions\hve-core\uv-projects.instructions.md
+      checksum: sha256:18037b40f4500e2f9cedbe0fbf9650ebfec72899a50cf60b278b2a95e26bc956
+    - source: scripts/dev-tools/Generate-PrReference.ps1
+      installed: .github\files\hve-core\scripts\dev-tools\Generate-PrReference.ps1
+      checksum: sha256:0686aa08c241ae57411d8c1d17ab1eb064e67fce07ef14d593965578fdc2c58a
+    - source: scripts/dev-tools/pr-ref-gen.sh
+      installed: .github\files\hve-core\scripts\dev-tools\pr-ref-gen.sh
+      checksum: sha256:af44af60be46cc5d5f35b7f548b6f8d4de0cecaff1d93a4c9295a35767775a2c
+    - source: scripts/linting/Invoke-LinkLanguageCheck.ps1
+      installed: .github\files\hve-core\scripts\linting\Invoke-LinkLanguageCheck.ps1
+      checksum: sha256:53b676b3014f121aeebc257e84f8492ee22561cb3ba80f0302bb54ee9eb0fe02
+    - source: scripts/linting/Invoke-PSScriptAnalyzer.ps1
+      installed: .github\files\hve-core\scripts\linting\Invoke-PSScriptAnalyzer.ps1
+      checksum: sha256:ec8222389827eceb77f4384f79b002fc0d62af6b24bd91f86eb6cc43ffd6f59a
+    - source: scripts/linting/Link-Lang-Check.ps1
+      installed: .github\files\hve-core\scripts\linting\Link-Lang-Check.ps1
+      checksum: sha256:44889dd651c4a2e192b4114f24ed8a46ffa0d53cead3ade1c3d0a8035ffcf904
+    - source: scripts/linting/Markdown-Link-Check.ps1
+      installed: .github\files\hve-core\scripts\linting\Markdown-Link-Check.ps1
+      checksum: sha256:2b6712a6dbf60408025ccee9d3a4515bb5d901fa78a89a5c32d6b2b20c50b5e0
+    - source: scripts/linting/Validate-MarkdownFrontmatter.ps1
+      installed: .github\files\hve-core\scripts\linting\Validate-MarkdownFrontmatter.ps1
+      checksum: sha256:227aee0d16b3d73caec198fcf6e6bca2ceb45b15b2b13e98aaa5dc1c4ef1c305
+    - source: scripts/linting/PSScriptAnalyzer.psd1
+      installed: .github\files\hve-core\scripts\linting\PSScriptAnalyzer.psd1
+      checksum: sha256:99ae035b2ff9a9e69b00edadcde73c35442bcff1e63236aad16e67972b6f399e
+    - source: scripts/linting/markdown-link-check.config.json
+      installed: .github\files\hve-core\scripts\linting\markdown-link-check.config.json
+      checksum: sha256:62734b2cbead12da0fb0907024f1284154e7801b13e0fca2e06f34b7fff6ab45
+    - source: scripts/linting/Modules/LintingHelpers.psm1
+      installed: .github\files\hve-core\scripts\linting\Modules\LintingHelpers.psm1
+      checksum: sha256:9ba059c75f8a013895882b638a5d661bba8844a9a27f1232d0d1046cb0265d21
+    - source: scripts/linting/schemas/base-frontmatter.schema.json
+      installed: .github\files\hve-core\scripts\linting\schemas\base-frontmatter.schema.json
+      checksum: sha256:ed73c27973c32a7d4004e75d215c7c576db514f4269e94329e9d75ad64bc7176
+    - source: scripts/linting/schemas/chatmode-frontmatter.schema.json
+      installed: .github\files\hve-core\scripts\linting\schemas\chatmode-frontmatter.schema.json
+      checksum: sha256:203ced3d50e4a2f3ad5d82ce71f13507a82db269a879433fc70470572d6b6ae0
+    - source: scripts/linting/schemas/docs-frontmatter.schema.json
+      installed: .github\files\hve-core\scripts\linting\schemas\docs-frontmatter.schema.json
+      checksum: sha256:0c78ad30d8bf460e338c47e87784b5464c950b7801cd17cc77c4f5e0946ec6b7
+    - source: scripts/linting/schemas/instruction-frontmatter.schema.json
+      installed: .github\files\hve-core\scripts\linting\schemas\instruction-frontmatter.schema.json
+      checksum: sha256:a3261911bde1f4a78fc8d7e683c3c1c15c8fc3dff2e942ba0faf901b27ecb35d
+    - source: scripts/linting/schemas/prompt-frontmatter.schema.json
+      installed: .github\files\hve-core\scripts\linting\schemas\prompt-frontmatter.schema.json
+      checksum: sha256:379268fdc3e51e72e6332f05d20da2f0a6b4847933d387316925cc94af6a68ef
+    - source: scripts/linting/schemas/root-community-frontmatter.schema.json
+      installed: .github\files\hve-core\scripts\linting\schemas\root-community-frontmatter.schema.json
+      checksum: sha256:22a16617a3f4942aff5a75b85371d1718cc64b1894460fe1001e26f51ff45d08
+    - source: scripts/linting/schemas/schema-mapping.json
+      installed: .github\files\hve-core\scripts\linting\schemas\schema-mapping.json
+      checksum: sha256:fb246c31688ced96ded2fd84af42681f7b84c5a852ad19a9a856b835be8ca2f2
+    - source: scripts/security/Test-DependencyPinning.ps1
+      installed: .github\files\hve-core\scripts\security\Test-DependencyPinning.ps1
+      checksum: sha256:0bda1ce3cb1770a42dd8c3f0e2636cd1901859f20a7de4bbd7f485f79cb60390
+    - source: scripts/security/Test-SHAStaleness.ps1
+      installed: .github\files\hve-core\scripts\security\Test-SHAStaleness.ps1
+      checksum: sha256:bd202a0cf321d4df9f288ba516046ccfda69e30d062d70dca3e4eb32dc98e4d3
+    - source: scripts/security/Update-ActionSHAPinning.ps1
+      installed: .github\files\hve-core\scripts\security\Update-ActionSHAPinning.ps1
+      checksum: sha256:8c47ed74a11bafd2b6af0e146cc7e30d011601ed11b3b1fb753a0c82dba732d8
+  manifest_checksum: sha256:e42c328f0de5442a4c67a8859fb0c773addb48c6f76361f8784fccac13c062dc
+  description: Open-source library of Hypervelocity Engineering components that accelerates
+    Azure solution development
+  author: Microsoft
+  homepage: https://github.com/dasiths/hve-core
+  license: MIT

@@ -1,0 +1,44 @@
+# Spec Kit Security - Prevent credential leakage
+# Some agents may store credentials, auth tokens, or other identifying 
+# and private artifacts in the agent folder within your project
+.github/agents/session*
+.github/agents/auth*
+.github/agents/tokens*
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+
+# VS Code
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.vscode/.ropeproject
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Temp files
+*.tmp
+*.temp
