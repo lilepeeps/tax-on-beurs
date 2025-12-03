@@ -1,0 +1,263 @@
+{
+  "form_type": "stock_transaction_tax",
+  "form_name": "Tax on Stock Exchange Transactions",
+  "form_code": "TSET",
+  "description": "Belgian tax on stock exchange transactions with different rates for various instruments and exchanges",
+  "url_pattern": "https://financien.belgium.be/*/particulier/belastingen/*/beurstaks",
+  
+  "constitutional_compliance": {
+    "data_minimization": true,
+    "localhost_only": true,
+    "no_data_retention": true,
+    "audit_required": true
+  },
+  
+  "tax_rates": {
+    "belgian_stocks": {
+      "rate": 0.0035,
+      "max_amount": 1600.00,
+      "currency": "EUR",
+      "description": "Belgian listed stocks - 0.35% max €1,600"
+    },
+    "foreign_stocks": {
+      "rate": 0.0035,
+      "max_amount": 1600.00,
+      "currency": "EUR", 
+      "description": "Foreign listed stocks - 0.35% max €1,600"
+    },
+    "belgian_etfs": {
+      "rate": 0.0012,
+      "max_amount": 4000.00,
+      "currency": "EUR",
+      "description": "Belgian listed ETFs - 0.12% max €4,000"
+    },
+    "foreign_etfs": {
+      "rate": 0.0012,
+      "max_amount": 4000.00,
+      "currency": "EUR",
+      "description": "Foreign listed ETFs - 0.12% max €4,000"
+    },
+    "bonds": {
+      "rate": 0.0009,
+      "max_amount": 1300.00,
+      "currency": "EUR",
+      "description": "Bonds - 0.09% max €1,300"
+    }
+  },
+  
+  "exchanges": {
+    "belgian": ["Euronext Brussels", "XBRU"],
+    "us": ["NYSE", "NASDAQ", "XNAS", "XNYS"],
+    "european": ["Euronext Paris", "Euronext Amsterdam", "XPAR", "XAMS"],
+    "other": ["LSE", "XLON", "TSE", "XTKS"]
+  },
+  
+  "currency_conversion": {
+    "required_for": ["USD", "GBP", "JPY", "CHF", "CAD", "AUD"],
+    "base_currency": "EUR",
+    "rate_source": "European Central Bank",
+    "rate_date_rule": "transaction_date",
+    "fallback_sources": ["Bank of Belgium", "Reuters"]
+  },
+  
+  "form_sections": {
+    "transaction_details": {
+      "title": "Transaction Details",
+      "fields": {
+        "transaction_date": {
+          "selector": "#transaction-date",
+          "type": "date",
+          "required": true,
+          "validation": "valid_date_format"
+        },
+        "instrument_type": {
+          "selector": "#instrument-type",
+          "type": "select",
+          "required": true,
+          "options": ["stock", "etf", "bond", "warrant", "option"],
+          "validation": "valid_instrument_type"
+        },
+        "instrument_name": {
+          "selector": "#instrument-name", 
+          "type": "text",
+          "required": true,
+          "validation": "min_length_2"
+        },
+        "isin_code": {
+          "selector": "#isin-code",
+          "type": "text",
+          "pattern": "[A-Z]{2}[A-Z0-9]{9}[0-9]",
+          "validation": "valid_isin"
+        },
+        "exchange": {
+          "selector": "#exchange",
+          "type": "text", 
+          "required": true,
+          "validation": "valid_exchange"
+        },
+        "quantity": {
+          "selector": "#quantity",
+          "type": "number",
+          "required": true,
+          "validation": "positive_number"
+        },
+        "unit_price": {
+          "selector": "#unit-price",
+          "type": "number",
+          "required": true,
+          "validation": "positive_number"
+        },
+        "original_currency": {
+          "selector": "#original-currency",
+          "type": "select",
+          "required": true,
+          "options": ["EUR", "USD", "GBP", "JPY", "CHF", "CAD", "AUD"],
+          "validation": "valid_currency"
+        },
+        "exchange_rate": {
+          "selector": "#exchange-rate",
+          "type": "number",
+          "required_if": "original_currency != EUR",
+          "validation": "positive_number"
+        },
+        "total_amount_original": {
+          "selector": "#total-original",
+          "type": "number",
+          "calculated": "quantity * unit_price",
+          "validation": "positive_number"
+        },
+        "total_amount_eur": {
+          "selector": "#total-eur",
+          "type": "number",
+          "calculated": "total_amount_original * exchange_rate",
+          "required": true,
+          "validation": "positive_number"
+        }
+      }
+    },
+    
+    "tax_calculation": {
+      "title": "Tax Calculation",
+      "fields": {
+        "applicable_rate": {
+          "selector": "#tax-rate",
+          "type": "number",
+          "calculated": true,
+          "validation": "valid_tax_rate"
+        },
+        "tax_base": {
+          "selector": "#tax-base",
+          "type": "number",
+          "calculated": "total_amount_eur",
+          "validation": "positive_number"
+        },
+        "calculated_tax": {
+          "selector": "#calculated-tax",
+          "type": "number", 
+          "calculated": "min(tax_base * applicable_rate, max_amount_for_rate)",
+          "validation": "positive_number"
+        },
+        "final_tax_amount": {
+          "selector": "#final-tax",
+          "type": "number",
+          "required": true,
+          "validation": "matches_calculated_tax"
+        }
+      }
+    },
+    
+    "declaration_period": {
+      "title": "Declaration Period",
+      "fields": {
+        "tax_month": {
+          "selector": "#tax-month",
+          "type": "select",
+          "required": true,
+          "options": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+          "validation": "valid_month"
+        },
+        "tax_year": {
+          "selector": "#tax-year", 
+          "type": "number",
+          "required": true,
+          "validation": "valid_tax_year"
+        }
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "valid_isin": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+    "valid_exchange": "Must be from approved exchange list",
+    "positive_number": "> 0",
+    "valid_currency": "Must be from supported currency list",
+    "valid_tax_rate": "Must match instrument type and exchange classification",
+    "matches_calculated_tax": "Must equal calculated tax amount",
+    "valid_month": "01-12",
+    "valid_tax_year": "Current year or previous 5 years",
+    "transaction_date_valid": "Must be within last 12 months for monthly declaration"
+  },
+  
+  "calculation_logic": {
+    "determine_tax_rate": {
+      "steps": [
+        "Classify instrument type (stock/etf/bond)",
+        "Determine exchange classification (belgian/foreign)",
+        "Apply corresponding tax rate and maximum",
+        "Handle currency conversion if needed"
+      ]
+    },
+    "currency_conversion": {
+      "steps": [
+        "Get ECB rate for transaction date",
+        "Apply conversion: EUR_amount = original_amount / exchange_rate",
+        "Round to 2 decimal places",
+        "Log conversion details for audit"
+      ]
+    },
+    "tax_calculation": {
+      "steps": [
+        "Calculate base amount in EUR", 
+        "Apply tax rate percentage",
+        "Compare with maximum amount for instrument type",
+        "Use minimum of calculated vs maximum",
+        "Round to 2 decimal places"
+      ]
+    }
+  },
+  
+  "submission_workflow": {
+    "steps": [
+      "Validate all transaction details",
+      "Verify currency conversion if applicable", 
+      "Calculate tax amount using proper rates",
+      "Review calculated amounts",
+      "Submit monthly declaration",
+      "Download confirmation receipt",
+      "Log submission for audit trail"
+    ],
+    "validation_checkpoints": [
+      "All required fields completed",
+      "Tax rates properly applied",
+      "Currency conversions verified",
+      "Amounts within expected ranges",
+      "Declaration period is correct"
+    ]
+  },
+  
+  "audit_requirements": {
+    "transaction_logging": [
+      "Original transaction details",
+      "Currency conversion rates and sources",
+      "Tax calculation steps",
+      "Final submitted amounts",
+      "Submission timestamps and confirmations"
+    ],
+    "compliance_checks": [
+      "Constitutional data minimization verified",
+      "No unauthorized data retention",
+      "Localhost-only operation confirmed",
+      "User consent for all operations"
+    ]
+  }
+}

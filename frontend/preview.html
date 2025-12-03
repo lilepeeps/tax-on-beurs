@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belgian Tax Form Automation - Frontend Preview</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* App header */
+        .App-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            padding: 1rem 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            color: white;
+        }
+        
+        /* Main content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+            background: white;
+            min-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Transaction list styles */
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+        }
+        
+        .transaction-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .filters-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .filter-input, .filter-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Table styles */
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .transaction-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .transaction-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.9rem;
+        }
+        
+        .transaction-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .transaction-type {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .type-buy {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .type-sell {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .type-dividend {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        /* Automation page styles */
+        .automation-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            height: 600px;
+        }
+        
+        .automation-controls {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .automation-preview {
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .browser-mockup {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .browser-header {
+            height: 40px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .browser-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27ca3f; }
+        
+        .browser-url {
+            margin-left: 1rem;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        .browser-content {
+            padding: 2rem;
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status-idle {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .status-running {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        
+        /* Footer */
+        .App-footer {
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 1rem 0;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .automation-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .filters-row {
+                flex-direction: column;
+            }
+            
+            .transaction-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="App-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-title">Belgian Tax Form Automation</h1>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" onclick="showPage('transactions')">Transactions</a>
+                    <a href="#" class="nav-link" onclick="showPage('automation')">Automation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Transactions Page -->
+        <div id="transactions-page">
+            <h2 class="page-title">Stock Transactions</h2>
+            
+            <div class="transaction-header">
+                <div>
+                    <h3>Manage Your Belgian Stock Transaction Data</h3>
+                    <p>Track, analyze, and automate your tax form submissions</p>
+                </div>
+                <button class="btn btn-primary">📊 Add Transaction</button>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="transaction-stats">
+                <div class="stat-card">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Total Transactions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">€15,847.32</div>
+                    <div class="stat-label">Total Amount</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">€847.15</div>
+                    <div class="stat-label">Belgian Tax Due</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Pending Forms</div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label class="filter-label">Search</label>
+                    <input type="text" class="filter-input" placeholder="Search ISIN, broker, exchange...">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Transaction Type</label>
+                    <select class="filter-select">
+                        <option>All Types</option>
+                        <option>Buy</option>
+                        <option>Sell</option>
+                        <option>Dividend</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Currency</label>
+                    <select class="filter-select">
+                        <option>All Currencies</option>
+                        <option>EUR</option>
+                        <option>USD</option>
+                        <option>GBP</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Date Range</label>
+                    <select class="filter-select">
+                        <option>All Dates</option>
+                        <option>This Month</option>
+                        <option>This Quarter</option>
+                        <option>This Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Transaction Table -->
+            <table class="transaction-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>ISIN</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Amount</th>
+                        <th>Belgian Tax</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2024-01-15</td>
+                        <td><span class="transaction-type type-buy">BUY</span></td>
+                        <td>US0378331005</td>
+                        <td>100</td>
+                        <td>$195.20</td>
+                        <td>€17,845.23</td>
+                        <td>€62.46</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="showAutomation()">🤖 Automate</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-12</td>
+                        <td><span class="transaction-type type-dividend">DIVIDEND</span></td>
+                        <td>IE00B4L5Y983</td>
+                        <td>250</td>
+                        <td>€2.15</td>
+                        <td>€537.50</td>
+                        <td>€0.65</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="showAutomation()">🤖 Automate</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-10</td>
+                        <td><span class="transaction-type type-sell">SELL</span></td>
+                        <td>GB00B24CGK77</td>
+                        <td>50</td>
+                        <td>£127.45</td>
+                        <td>€7,426.89</td>
+                        <td>€26.00</td>
+                        <td>
+                            <button class="btn btn-success">✅ Completed</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Automation Page -->
+        <div id="automation-page" class="hidden">
+            <h2 class="page-title">Tax Form Automation</h2>
+            
+            <div class="automation-container">
+                <!-- Controls Panel -->
+                <div class="automation-controls">
+                    <h3>Automation Controls</h3>
+                    
+                    <div class="status-indicator status-idle">
+                        <div class="status-dot"></div>
+                        <span>Ready to Start</span>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4>Transaction Details</h4>
+                        <p><strong>ISIN:</strong> US0378331005</p>
+                        <p><strong>Type:</strong> BUY</p>
+                        <p><strong>Amount:</strong> €17,845.23</p>
+                        <p><strong>Tax Due:</strong> €62.46</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4>Browser Settings</h4>
+                        <label style="display: block; margin-bottom: 0.5rem;">
+                            <input type="radio" name="browser" value="chrome" checked> Chrome
+                        </label>
+                        <label style="display: block; margin-bottom: 0.5rem;">
+                            <input type="radio" name="browser" value="firefox"> Firefox
+                        </label>
+                        <label style="display: block; margin-bottom: 1rem;">
+                            <input type="checkbox" checked> Show browser window
+                        </label>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h4>Form Configuration</h4>
+                        <label style="display: block; margin-bottom: 0.5rem;">
+                            <input type="checkbox" checked> Auto-fill personal data
+                        </label>
+                        <label style="display: block; margin-bottom: 0.5rem;">
+                            <input type="checkbox" checked> Calculate tax automatically
+                        </label>
+                        <label style="display: block; margin-bottom: 1rem;">
+                            <input type="checkbox"> Auto-submit form
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;" onclick="startAutomation()">
+                        🚀 Start Automation
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%;" onclick="pauseAutomation()" disabled>
+                        ⏸️ Pause
+                    </button>
+                </div>
+                
+                <!-- Browser Preview -->
+                <div class="automation-preview">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <div class="browser-dot dot-red"></div>
+                                <div class="browser-dot dot-yellow"></div>
+                                <div class="browser-dot dot-green"></div>
+                            </div>
+                            <div class="browser-url">https://financien.belgium.be/...</div>
+                        </div>
+                        <div class="browser-content">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🌐</div>
+                            <p>Browser automation will appear here</p>
+                            <p style="font-size: 0.9rem; color: #999; margin-top: 1rem;">
+                                Live preview of form filling process
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="App-footer">
+        <p>&copy; 2024 Belgian Tax Form Automation. Streamlining your tax compliance.</p>
+    </footer>
+
+    <script>
+        function showPage(page) {
+            // Hide all pages
+            document.getElementById('transactions-page').classList.add('hidden');
+            document.getElementById('automation-page').classList.add('hidden');
+            
+            // Remove active state from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected page and activate nav link
+            if (page === 'transactions') {
+                document.getElementById('transactions-page').classList.remove('hidden');
+                document.querySelector('a[onclick="showPage(\'transactions\')"]').classList.add('active');
+            } else if (page === 'automation') {
+                document.getElementById('automation-page').classList.remove('hidden');
+                document.querySelector('a[onclick="showPage(\'automation\')"]').classList.add('active');
+            }
+        }
+        
+        function showAutomation() {
+            showPage('automation');
+        }
+        
+        function startAutomation() {
+            const statusIndicator = document.querySelector('.status-indicator');
+            const startBtn = document.querySelector('button[onclick="startAutomation()"]');
+            const pauseBtn = document.querySelector('button[onclick="pauseAutomation()"]');
+            const browserContent = document.querySelector('.browser-content');
+            
+            // Update status
+            statusIndicator.className = 'status-indicator status-running';
+            statusIndicator.innerHTML = '<div class="status-dot"></div><span>Running Automation...</span>';
+            
+            // Update buttons
+            startBtn.disabled = true;
+            startBtn.textContent = '🔄 Running...';
+            pauseBtn.disabled = false;
+            
+            // Simulate browser activity
+            browserContent.innerHTML = `
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🤖</div>
+                <p>Navigating to tax form...</p>
+                <div style="margin-top: 1rem;">
+                    <div style="background: #e9ecef; height: 4px; border-radius: 2px; overflow: hidden;">
+                        <div style="background: #667eea; height: 100%; width: 45%; animation: progress 3s ease-in-out infinite;"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Simulate completion after 5 seconds
+            setTimeout(() => {
+                statusIndicator.className = 'status-indicator status-completed';
+                statusIndicator.innerHTML = '<div class="status-dot"></div><span>Automation Completed</span>';
+                
+                startBtn.disabled = false;
+                startBtn.textContent = '🚀 Start Automation';
+                pauseBtn.disabled = true;
+                
+                browserContent.innerHTML = `
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+                    <p>Form submitted successfully!</p>
+                    <p style="font-size: 0.9rem; color: #28a745; margin-top: 1rem;">
+                        Tax form completed and submitted
+                    </p>
+                `;
+            }, 5000);
+        }
+        
+        function pauseAutomation() {
+            // Pause functionality would go here
+            alert('Automation paused');
+        }
+        
+        // Add CSS animation for progress bar
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes progress {
+                0% { width: 0%; }
+                50% { width: 75%; }
+                100% { width: 45%; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

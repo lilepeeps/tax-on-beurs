@@ -1,0 +1,434 @@
+{
+  "form_id": "vat_return_quarterly",
+  "form_name": "Quarterly VAT Return",
+  "description": "Belgian quarterly VAT return form",
+  "tax_year": 2024,
+  "form_version": "1.0",
+  "language": "nl-BE",
+  "return_period": "quarterly",
+  
+  "form_urls": {
+    "base_url": "https://financien.belgium.be/nl/onderneming/btw",
+    "login_url": "https://financien.belgium.be/nl/myminfi-aanmelden",
+    "form_url": "https://financien.belgium.be/nl/onderneming/btw/btw-aangifte"
+  },
+  
+  "authentication": {
+    "method": "eid_card",
+    "alternative_methods": ["itsme", "token"],
+    "required_documents": ["Belgian eID card", "VAT number certificate"]
+  },
+  
+  "field_mappings": {
+    "company_info": {
+      "vat_number": {
+        "selector": "input[name='vatNumber']",
+        "type": "text",
+        "required": true,
+        "validation": "^BE\\d{10}$",
+        "description": "Belgian VAT number (BE followed by 10 digits)"
+      },
+      "company_name": {
+        "selector": "input[name='companyName']",
+        "type": "text",
+        "required": true,
+        "max_length": 200,
+        "description": "Legal company name"
+      },
+      "company_address": {
+        "selector": "input[name='companyAddress']",
+        "type": "text",
+        "required": true,
+        "max_length": 300,
+        "description": "Company registered address"
+      },
+      "contact_person": {
+        "selector": "input[name='contactPerson']",
+        "type": "text",
+        "required": false,
+        "max_length": 100,
+        "description": "Contact person for VAT matters"
+      }
+    },
+    
+    "return_period": {
+      "quarter": {
+        "selector": "select[name='quarter']",
+        "type": "select",
+        "required": true,
+        "options": ["Q1", "Q2", "Q3", "Q4"],
+        "description": "Quarter for this VAT return"
+      },
+      "year": {
+        "selector": "input[name='year']",
+        "type": "number",
+        "required": true,
+        "min_value": 2020,
+        "max_value": 2030,
+        "description": "Year for this VAT return"
+      },
+      "start_date": {
+        "selector": "input[name='periodStartDate']",
+        "type": "date",
+        "required": true,
+        "format": "DD/MM/YYYY",
+        "description": "Period start date"
+      },
+      "end_date": {
+        "selector": "input[name='periodEndDate']",
+        "type": "date",
+        "required": true,
+        "format": "DD/MM/YYYY",
+        "description": "Period end date"
+      }
+    },
+    
+    "vat_operations": {
+      "domestic_sales": {
+        "sales_21_percent": {
+          "base_amount": {
+            "selector": "input[name='sales21.baseAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "description": "Sales subject to 21% VAT - base amount (EUR)"
+          },
+          "vat_amount": {
+            "selector": "input[name='sales21.vatAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "calculated": true,
+            "formula": "base_amount * 0.21",
+            "description": "VAT amount at 21% (EUR)"
+          }
+        },
+        "sales_12_percent": {
+          "base_amount": {
+            "selector": "input[name='sales12.baseAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "description": "Sales subject to 12% VAT - base amount (EUR)"
+          },
+          "vat_amount": {
+            "selector": "input[name='sales12.vatAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "calculated": true,
+            "formula": "base_amount * 0.12",
+            "description": "VAT amount at 12% (EUR)"
+          }
+        },
+        "sales_6_percent": {
+          "base_amount": {
+            "selector": "input[name='sales6.baseAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "description": "Sales subject to 6% VAT - base amount (EUR)"
+          },
+          "vat_amount": {
+            "selector": "input[name='sales6.vatAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "calculated": true,
+            "formula": "base_amount * 0.06",
+            "description": "VAT amount at 6% (EUR)"
+          }
+        },
+        "exempt_sales": {
+          "selector": "input[name='exemptSales']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "VAT exempt sales (EUR)"
+        }
+      },
+      
+      "eu_operations": {
+        "intra_community_deliveries": {
+          "selector": "input[name='intraCommunityDeliveries']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Intra-community deliveries (EUR)"
+        },
+        "intra_community_acquisitions": {
+          "base_amount": {
+            "selector": "input[name='intracommunityAcquisitions.baseAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "description": "Intra-community acquisitions - base amount (EUR)"
+          },
+          "vat_amount": {
+            "selector": "input[name='intracommunityAcquisitions.vatAmount']",
+            "type": "currency",
+            "required": false,
+            "validation": "^\\d+(\\.\\d{2})?$",
+            "description": "VAT on intra-community acquisitions (EUR)"
+          }
+        }
+      },
+      
+      "international_operations": {
+        "exports": {
+          "selector": "input[name='exports']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Exports outside EU (EUR)"
+        },
+        "imports": {
+          "selector": "input[name='imports']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Imports VAT paid at customs (EUR)"
+        }
+      }
+    },
+    
+    "deductible_vat": {
+      "purchase_vat": {
+        "goods_vat": {
+          "selector": "input[name='purchaseVat.goods']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "VAT paid on goods purchases (EUR)"
+        },
+        "services_vat": {
+          "selector": "input[name='purchaseVat.services']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "VAT paid on services purchases (EUR)"
+        },
+        "investment_vat": {
+          "selector": "input[name='purchaseVat.investments']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "VAT paid on investment goods (EUR)"
+        }
+      },
+      "mixed_use_vat": {
+        "selector": "input[name='mixedUseVat']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "description": "VAT on mixed-use goods/services (EUR)"
+      },
+      "correction_vat": {
+        "selector": "input[name='correctionVat']",
+        "type": "currency",
+        "required": false,
+        "validation": "^-?\\d+(\\.\\d{2})?$",
+        "description": "VAT corrections (+ or -) (EUR)"
+      }
+    },
+    
+    "calculation_section": {
+      "total_vat_due": {
+        "selector": "input[name='totalVatDue']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "calculated": true,
+        "readonly": true,
+        "description": "Total VAT due (automatically calculated)"
+      },
+      "total_deductible_vat": {
+        "selector": "input[name='totalDeductibleVat']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "calculated": true,
+        "readonly": true,
+        "description": "Total deductible VAT (automatically calculated)"
+      },
+      "net_vat_amount": {
+        "selector": "input[name='netVatAmount']",
+        "type": "currency",
+        "required": false,
+        "validation": "^-?\\d+(\\.\\d{2})?$",
+        "calculated": true,
+        "readonly": true,
+        "description": "Net VAT amount (due/refund) (automatically calculated)"
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "required_fields": [
+      "vat_number",
+      "company_name",
+      "company_address",
+      "quarter",
+      "year",
+      "start_date",
+      "end_date"
+    ],
+    
+    "conditional_requirements": {
+      "sales_vat_amounts": {
+        "condition": "base_amount > 0",
+        "description": "VAT amounts must be provided when base amounts are declared"
+      },
+      "intra_community_vat": {
+        "condition": "intra_community_acquisitions.base_amount > 0",
+        "description": "VAT amount required for intra-community acquisitions"
+      }
+    },
+    
+    "calculation_validation": {
+      "vat_21_calculation": {
+        "rule": "abs(sales21.vat_amount - (sales21.base_amount * 0.21)) < 0.01",
+        "error_message": "21% VAT calculation error"
+      },
+      "vat_12_calculation": {
+        "rule": "abs(sales12.vat_amount - (sales12.base_amount * 0.12)) < 0.01",
+        "error_message": "12% VAT calculation error"
+      },
+      "vat_6_calculation": {
+        "rule": "abs(sales6.vat_amount - (sales6.base_amount * 0.06)) < 0.01",
+        "error_message": "6% VAT calculation error"
+      },
+      "total_vat_check": {
+        "rule": "total_vat_due == (sales21.vat_amount + sales12.vat_amount + sales6.vat_amount + intracommunity_acquisitions.vat_amount)",
+        "error_message": "Total VAT due calculation mismatch"
+      },
+      "net_amount_check": {
+        "rule": "net_vat_amount == (total_vat_due - total_deductible_vat)",
+        "error_message": "Net VAT amount calculation error"
+      }
+    },
+    
+    "business_logic_validation": {
+      "period_dates": {
+        "rule": "end_date > start_date",
+        "error_message": "End date must be after start date"
+      },
+      "quarter_alignment": {
+        "rule": "quarter_matches_dates(quarter, start_date, end_date)",
+        "error_message": "Selected quarter must match period dates"
+      },
+      "reasonable_amounts": {
+        "rule": "total_vat_due <= 10000000",
+        "error_message": "VAT amounts seem unreasonably high, please verify"
+      }
+    }
+  },
+  
+  "submission_flow": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "authentication",
+        "description": "Authenticate using eID card or alternative method"
+      },
+      {
+        "step": 2,
+        "name": "company_info",
+        "description": "Verify company information",
+        "validation_required": true
+      },
+      {
+        "step": 3,
+        "name": "period_selection",
+        "description": "Select return period",
+        "validation_required": true
+      },
+      {
+        "step": 4,
+        "name": "sales_operations",
+        "description": "Enter domestic and EU sales operations",
+        "validation_required": true
+      },
+      {
+        "step": 5,
+        "name": "purchase_vat",
+        "description": "Enter deductible VAT amounts",
+        "validation_required": true
+      },
+      {
+        "step": 6,
+        "name": "calculation_review",
+        "description": "Review automatic calculations",
+        "validation_required": true
+      },
+      {
+        "step": 7,
+        "name": "final_validation",
+        "description": "Perform final validation checks",
+        "validation_required": true
+      },
+      {
+        "step": 8,
+        "name": "submit",
+        "description": "Submit VAT return (constitutional requirement: manual only)",
+        "automated": false,
+        "manual_action_required": true
+      }
+    ]
+  },
+  
+  "automation_settings": {
+    "max_retry_attempts": 3,
+    "page_load_timeout": 30,
+    "element_wait_timeout": 10,
+    "form_fill_delay": 100,
+    "calculation_wait_time": 2,
+    "screenshot_on_error": true,
+    "audit_trail_required": true,
+    "submission_blocked": true,
+    "manual_review_required": true
+  },
+  
+  "security_settings": {
+    "allowed_domains": [
+      "financien.belgium.be",
+      "myminfi.belgium.be"
+    ],
+    "ssl_verification": true,
+    "data_encryption_required": true,
+    "session_timeout": 1800,
+    "audit_logging": true,
+    "calculation_verification": true
+  },
+  
+  "deadlines": {
+    "Q1": "2024-04-20",
+    "Q2": "2024-07-20",
+    "Q3": "2024-10-20",
+    "Q4": "2025-01-20"
+  },
+  
+  "test_data": {
+    "valid_sample": {
+      "vat_number": "BE0123456789",
+      "company_name": "Example Company BVBA",
+      "company_address": "Kunstlaan 123, 1000 Brussels",
+      "quarter": "Q1",
+      "year": 2024,
+      "start_date": "01/01/2024",
+      "end_date": "31/03/2024",
+      "sales21": {
+        "base_amount": "50000.00",
+        "vat_amount": "10500.00"
+      },
+      "sales6": {
+        "base_amount": "5000.00",
+        "vat_amount": "300.00"
+      },
+      "purchase_vat": {
+        "goods": "2000.00",
+        "services": "1500.00"
+      }
+    }
+  }
+}

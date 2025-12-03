@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Source Page - Transaction Data</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .data-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        
+        .label {
+            font-weight: 600;
+            color: #495057;
+            min-width: 140px;
+        }
+        
+        .value {
+            font-weight: 500;
+            color: #212529;
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+        }
+        
+        .transaction-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .type-buy {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .type-sell {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .type-dividend {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+        
+        .button:hover {
+            background: #5a67d8;
+        }
+        
+        .button.secondary {
+            background: #6c757d;
+        }
+        
+        .button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background: yellow !important;
+            transition: background 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 Stock Transaction Data Source</h1>
+            <p>This page contains transaction data that Playwright will extract and transfer</p>
+        </div>
+        
+        <!-- Transaction 1 -->
+        <div class="data-section" id="transaction-1">
+            <h3>🔹 Transaction #1 - Apple Inc. Purchase</h3>
+            <div class="data-row">
+                <span class="label">ISIN Code:</span>
+                <span class="value" id="isin-1">US0378331005</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Transaction Type:</span>
+                <span class="transaction-type type-buy" id="type-1">BUY</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Company Name:</span>
+                <span class="value" id="company-1">Apple Inc.</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Date:</span>
+                <span class="value" id="date-1">2024-01-15</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Quantity:</span>
+                <span class="value" id="quantity-1">100</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Price per Share:</span>
+                <span class="value" id="price-1">195.20</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Currency:</span>
+                <span class="value" id="currency-1">USD</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Exchange:</span>
+                <span class="value" id="exchange-1">NASDAQ</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Broker:</span>
+                <span class="value" id="broker-1">Interactive Brokers</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Total Amount:</span>
+                <span class="value" id="total-1">19520.00</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Belgian Tax:</span>
+                <span class="value" id="tax-1">68.32</span>
+            </div>
+            <button class="button" onclick="highlightTransaction(1)">📋 Extract This Data</button>
+        </div>
+        
+        <!-- Transaction 2 -->
+        <div class="data-section" id="transaction-2">
+            <h3>🔹 Transaction #2 - VWCE ETF Dividend</h3>
+            <div class="data-row">
+                <span class="label">ISIN Code:</span>
+                <span class="value" id="isin-2">IE00BK5BQT80</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Transaction Type:</span>
+                <span class="transaction-type type-dividend" id="type-2">DIVIDEND</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Company Name:</span>
+                <span class="value" id="company-2">Vanguard FTSE All-World UCITS ETF</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Date:</span>
+                <span class="value" id="date-2">2024-01-12</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Quantity:</span>
+                <span class="value" id="quantity-2">250</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Price per Share:</span>
+                <span class="value" id="price-2">2.15</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Currency:</span>
+                <span class="value" id="currency-2">EUR</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Exchange:</span>
+                <span class="value" id="exchange-2">Xetra</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Broker:</span>
+                <span class="value" id="broker-2">DeGiro</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Total Amount:</span>
+                <span class="value" id="total-2">537.50</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Belgian Tax:</span>
+                <span class="value" id="tax-2">0.65</span>
+            </div>
+            <button class="button" onclick="highlightTransaction(2)">📋 Extract This Data</button>
+        </div>
+        
+        <!-- Transaction 3 -->
+        <div class="data-section" id="transaction-3">
+            <h3>🔹 Transaction #3 - Tesla Sale</h3>
+            <div class="data-row">
+                <span class="label">ISIN Code:</span>
+                <span class="value" id="isin-3">US88160R1014</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Transaction Type:</span>
+                <span class="transaction-type type-sell" id="type-3">SELL</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Company Name:</span>
+                <span class="value" id="company-3">Tesla Inc.</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Date:</span>
+                <span class="value" id="date-3">2024-01-10</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Quantity:</span>
+                <span class="value" id="quantity-3">50</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Price per Share:</span>
+                <span class="value" id="price-3">238.45</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Currency:</span>
+                <span class="value" id="currency-3">USD</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Exchange:</span>
+                <span class="value" id="exchange-3">NASDAQ</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Broker:</span>
+                <span class="value" id="broker-3">Bolero</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Total Amount:</span>
+                <span class="value" id="total-3">11922.50</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Belgian Tax:</span>
+                <span class="value" id="tax-3">41.73</span>
+            </div>
+            <button class="button" onclick="highlightTransaction(3)">📋 Extract This Data</button>
+        </div>
+        
+        <!-- Navigation to destination -->
+        <div class="data-section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h3>🤖 Playwright Automation</h3>
+            <p>Use Playwright to extract data from this page and fill it into the tax form</p>
+            <a href="destination-page.html" class="button">🎯 Go to Tax Form</a>
+            <button class="button secondary" onclick="window.open('destination-page.html', '_blank')">🪟 Open in New Tab</button>
+        </div>
+        
+        <div class="note">
+            <strong>💡 Playwright Testing Guide:</strong><br>
+            • Extract data using selectors like <code>#isin-1</code>, <code>#company-1</code>, etc.<br>
+            • Navigate between pages using <code>page.goto()</code><br>
+            • Fill forms using <code>page.fill()</code> or <code>page.type()</code><br>
+            • Practice with real Belgian tax form field mapping
+        </div>
+    </div>
+    
+    <script>
+        function highlightTransaction(num) {
+            // Remove previous highlights
+            document.querySelectorAll('.value').forEach(el => {
+                el.classList.remove('highlight');
+            });
+            
+            // Highlight current transaction
+            document.querySelectorAll(`#transaction-${num} .value`).forEach(el => {
+                el.classList.add('highlight');
+            });
+            
+            // Show extracted data in console (for testing)
+            const data = {
+                isin: document.getElementById(`isin-${num}`).textContent,
+                type: document.getElementById(`type-${num}`).textContent,
+                company: document.getElementById(`company-${num}`).textContent,
+                date: document.getElementById(`date-${num}`).textContent,
+                quantity: document.getElementById(`quantity-${num}`).textContent,
+                price: document.getElementById(`price-${num}`).textContent,
+                currency: document.getElementById(`currency-${num}`).textContent,
+                exchange: document.getElementById(`exchange-${num}`).textContent,
+                broker: document.getElementById(`broker-${num}`).textContent,
+                total: document.getElementById(`total-${num}`).textContent,
+                tax: document.getElementById(`tax-${num}`).textContent
+            };
+            
+            console.log('Extracted Transaction Data:', data);
+            alert(`Data extracted for Transaction #${num}! Check console for details.`);
+            
+            // Remove highlight after 3 seconds
+            setTimeout(() => {
+                document.querySelectorAll('.highlight').forEach(el => {
+                    el.classList.remove('highlight');
+                });
+            }, 3000);
+        }
+        
+        // Add data attribute for easier Playwright testing
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.value').forEach((el, index) => {
+                el.setAttribute('data-playwright', `value-${index}`);
+            });
+        });
+    </script>
+</body>
+</html>

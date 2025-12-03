@@ -1,0 +1,358 @@
+{
+  "form_id": "income_tax_2024",
+  "form_name": "Personal Income Tax Return 2024",
+  "description": "Belgian personal income tax return form for tax year 2024",
+  "tax_year": 2024,
+  "form_version": "1.0",
+  "language": "nl-BE",
+  
+  "form_urls": {
+    "base_url": "https://financien.belgium.be/nl/particulier/belastingaangifte",
+    "login_url": "https://financien.belgium.be/nl/myminfi-aanmelden",
+    "form_url": "https://financien.belgium.be/nl/particulier/belastingaangifte/online-aangifte"
+  },
+  
+  "authentication": {
+    "method": "eid_card",
+    "alternative_methods": ["itsme", "token"],
+    "required_documents": ["Belgian eID card", "PIN code"]
+  },
+  
+  "field_mappings": {
+    "personal_info": {
+      "taxpayer_national_number": {
+        "selector": "input[name='nationalNumber']",
+        "type": "text",
+        "required": true,
+        "validation": "^\\d{11}$",
+        "description": "Belgian national registration number (11 digits)"
+      },
+      "first_name": {
+        "selector": "input[name='firstName']",
+        "type": "text",
+        "required": true,
+        "max_length": 100,
+        "description": "First name as on official documents"
+      },
+      "last_name": {
+        "selector": "input[name='lastName']",
+        "type": "text",
+        "required": true,
+        "max_length": 100,
+        "description": "Last name as on official documents"
+      },
+      "date_of_birth": {
+        "selector": "input[name='dateOfBirth']",
+        "type": "date",
+        "required": true,
+        "format": "DD/MM/YYYY",
+        "description": "Date of birth"
+      },
+      "address_street": {
+        "selector": "input[name='address.street']",
+        "type": "text",
+        "required": true,
+        "max_length": 200,
+        "description": "Street address"
+      },
+      "address_number": {
+        "selector": "input[name='address.number']",
+        "type": "text",
+        "required": true,
+        "max_length": 10,
+        "description": "House number"
+      },
+      "address_postal_code": {
+        "selector": "input[name='address.postalCode']",
+        "type": "text",
+        "required": true,
+        "validation": "^\\d{4}$",
+        "description": "Belgian postal code (4 digits)"
+      },
+      "address_city": {
+        "selector": "input[name='address.city']",
+        "type": "text",
+        "required": true,
+        "max_length": 100,
+        "description": "City name"
+      }
+    },
+    
+    "income_section": {
+      "employment_income": {
+        "salary_total": {
+          "selector": "input[name='income.salary']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "max_value": 1000000,
+          "description": "Total salary income (EUR)"
+        },
+        "employer_name": {
+          "selector": "input[name='employer.name']",
+          "type": "text",
+          "required": false,
+          "max_length": 200,
+          "description": "Primary employer name"
+        },
+        "employer_vat_number": {
+          "selector": "input[name='employer.vatNumber']",
+          "type": "text",
+          "required": false,
+          "validation": "^BE\\d{10}$",
+          "description": "Employer VAT number (BE followed by 10 digits)"
+        }
+      },
+      
+      "self_employment_income": {
+        "business_income": {
+          "selector": "input[name='income.business']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "max_value": 10000000,
+          "description": "Self-employment income (EUR)"
+        },
+        "business_expenses": {
+          "selector": "input[name='expenses.business']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "max_value": 10000000,
+          "description": "Business expenses (EUR)"
+        }
+      },
+      
+      "investment_income": {
+        "dividend_income": {
+          "selector": "input[name='income.dividends']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Dividend income (EUR)"
+        },
+        "interest_income": {
+          "selector": "input[name='income.interest']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Interest income (EUR)"
+        },
+        "capital_gains": {
+          "selector": "input[name='income.capitalGains']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Capital gains (EUR)"
+        }
+      },
+      
+      "other_income": {
+        "rental_income": {
+          "selector": "input[name='income.rental']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Rental income (EUR)"
+        },
+        "pension_income": {
+          "selector": "input[name='income.pension']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Pension income (EUR)"
+        }
+      }
+    },
+    
+    "deductions_section": {
+      "professional_expenses": {
+        "transport_costs": {
+          "selector": "input[name='deductions.transport']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "max_value": 50000,
+          "description": "Transport costs to work (EUR)"
+        },
+        "professional_training": {
+          "selector": "input[name='deductions.training']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Professional training costs (EUR)"
+        }
+      },
+      
+      "personal_deductions": {
+        "mortgage_interest": {
+          "selector": "input[name='deductions.mortgage']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Mortgage interest payments (EUR)"
+        },
+        "charitable_donations": {
+          "selector": "input[name='deductions.charity']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "max_value": 10000,
+          "description": "Charitable donations (EUR)"
+        },
+        "childcare_costs": {
+          "selector": "input[name='deductions.childcare']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Childcare costs (EUR)"
+        }
+      }
+    },
+    
+    "family_section": {
+      "marital_status": {
+        "selector": "select[name='maritalStatus']",
+        "type": "select",
+        "required": true,
+        "options": ["single", "married", "divorced", "widowed", "legal_cohabitation"],
+        "description": "Marital status"
+      },
+      "spouse_national_number": {
+        "selector": "input[name='spouse.nationalNumber']",
+        "type": "text",
+        "required": false,
+        "validation": "^\\d{11}$",
+        "description": "Spouse national registration number"
+      },
+      "children_count": {
+        "selector": "input[name='children.count']",
+        "type": "number",
+        "required": false,
+        "min_value": 0,
+        "max_value": 20,
+        "description": "Number of dependent children"
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "required_fields": [
+      "taxpayer_national_number",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "address_street",
+      "address_number",
+      "address_postal_code",
+      "address_city",
+      "marital_status"
+    ],
+    
+    "conditional_requirements": {
+      "spouse_national_number": {
+        "condition": "marital_status in ['married', 'legal_cohabitation']",
+        "description": "Spouse information required for married/cohabiting taxpayers"
+      },
+      "employer_name": {
+        "condition": "salary_total > 0",
+        "description": "Employer information required when salary income is declared"
+      }
+    },
+    
+    "cross_field_validation": {
+      "total_income_check": {
+        "rule": "salary_total + business_income + dividend_income + interest_income + rental_income + pension_income > 0",
+        "error_message": "At least one source of income must be declared"
+      },
+      "deductions_limit": {
+        "rule": "transport_costs + professional_training + mortgage_interest + charitable_donations + childcare_costs <= (salary_total + business_income) * 0.8",
+        "error_message": "Total deductions cannot exceed 80% of income"
+      }
+    }
+  },
+  
+  "submission_flow": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "authentication",
+        "description": "Authenticate using eID card or alternative method"
+      },
+      {
+        "step": 2,
+        "name": "personal_information",
+        "description": "Fill personal information section",
+        "validation_required": true
+      },
+      {
+        "step": 3,
+        "name": "income_declaration",
+        "description": "Declare all sources of income",
+        "validation_required": true
+      },
+      {
+        "step": 4,
+        "name": "deductions",
+        "description": "Claim applicable deductions"
+      },
+      {
+        "step": 5,
+        "name": "family_situation",
+        "description": "Update family situation and dependents"
+      },
+      {
+        "step": 6,
+        "name": "review_and_validate",
+        "description": "Review all information and validate form",
+        "validation_required": true
+      },
+      {
+        "step": 7,
+        "name": "submit",
+        "description": "Submit tax return (constitutional requirement: manual only)",
+        "automated": false,
+        "manual_action_required": true
+      }
+    ]
+  },
+  
+  "automation_settings": {
+    "max_retry_attempts": 3,
+    "page_load_timeout": 30,
+    "element_wait_timeout": 10,
+    "form_fill_delay": 100,
+    "screenshot_on_error": true,
+    "audit_trail_required": true,
+    "submission_blocked": true,
+    "manual_review_required": true
+  },
+  
+  "security_settings": {
+    "allowed_domains": [
+      "financien.belgium.be",
+      "myminfi.belgium.be"
+    ],
+    "ssl_verification": true,
+    "data_encryption_required": true,
+    "session_timeout": 1800,
+    "audit_logging": true
+  },
+  
+  "test_data": {
+    "valid_sample": {
+      "taxpayer_national_number": "12345678901",
+      "first_name": "Jean",
+      "last_name": "Dupont",
+      "date_of_birth": "15/06/1985",
+      "address_street": "Rue de la Loi",
+      "address_number": "123",
+      "address_postal_code": "1000",
+      "address_city": "Brussels",
+      "marital_status": "single",
+      "salary_total": "45000.00",
+      "employer_name": "Example Company BVBA",
+      "transport_costs": "2400.00"
+    }
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "form_id": "corporate_tax_annual",
+  "form_name": "Annual Corporate Tax Return",
+  "description": "Belgian annual corporate tax return form",
+  "tax_year": 2024,
+  "form_version": "1.0",
+  "language": "nl-BE",
+  
+  "form_urls": {
+    "base_url": "https://financien.belgium.be/nl/onderneming/vennootschapsbelasting",
+    "login_url": "https://financien.belgium.be/nl/myminfi-aanmelden",
+    "form_url": "https://financien.belgium.be/nl/onderneming/vennootschapsbelasting/aangifte"
+  },
+  
+  "authentication": {
+    "method": "eid_card",
+    "alternative_methods": ["itsme", "token"],
+    "required_documents": ["Belgian eID card", "Company registration documents"]
+  },
+  
+  "field_mappings": {
+    "company_identification": {
+      "company_number": {
+        "selector": "input[name='companyNumber']",
+        "type": "text",
+        "required": true,
+        "validation": "^\\d{10}$",
+        "description": "Belgian company number (10 digits)"
+      },
+      "vat_number": {
+        "selector": "input[name='vatNumber']",
+        "type": "text",
+        "required": true,
+        "validation": "^BE\\d{10}$",
+        "description": "Belgian VAT number (BE followed by 10 digits)"
+      },
+      "legal_name": {
+        "selector": "input[name='legalName']",
+        "type": "text",
+        "required": true,
+        "max_length": 200,
+        "description": "Legal company name as registered"
+      },
+      "legal_form": {
+        "selector": "select[name='legalForm']",
+        "type": "select",
+        "required": true,
+        "options": ["NV", "BV", "BVBA", "SA", "SPRL", "CV", "VOF", "Other"],
+        "description": "Legal form of the company"
+      },
+      "registered_address": {
+        "selector": "textarea[name='registeredAddress']",
+        "type": "textarea",
+        "required": true,
+        "max_length": 300,
+        "description": "Complete registered address"
+      }
+    },
+    
+    "accounting_period": {
+      "financial_year_start": {
+        "selector": "input[name='financialYearStart']",
+        "type": "date",
+        "required": true,
+        "format": "DD/MM/YYYY",
+        "description": "Financial year start date"
+      },
+      "financial_year_end": {
+        "selector": "input[name='financialYearEnd']",
+        "type": "date",
+        "required": true,
+        "format": "DD/MM/YYYY",
+        "description": "Financial year end date"
+      },
+      "accounting_period_months": {
+        "selector": "input[name='accountingPeriodMonths']",
+        "type": "number",
+        "required": true,
+        "min_value": 1,
+        "max_value": 18,
+        "description": "Number of months in accounting period"
+      }
+    },
+    
+    "financial_results": {
+      "revenue": {
+        "total_revenue": {
+          "selector": "input[name='revenue.total']",
+          "type": "currency",
+          "required": true,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Total revenue for the financial year (EUR)"
+        },
+        "operating_revenue": {
+          "selector": "input[name='revenue.operating']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Operating revenue (EUR)"
+        },
+        "financial_revenue": {
+          "selector": "input[name='revenue.financial']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Financial revenue (EUR)"
+        },
+        "exceptional_revenue": {
+          "selector": "input[name='revenue.exceptional']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Exceptional revenue (EUR)"
+        }
+      },
+      
+      "expenses": {
+        "total_expenses": {
+          "selector": "input[name='expenses.total']",
+          "type": "currency",
+          "required": true,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Total expenses for the financial year (EUR)"
+        },
+        "operating_expenses": {
+          "selector": "input[name='expenses.operating']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Operating expenses (EUR)"
+        },
+        "personnel_expenses": {
+          "selector": "input[name='expenses.personnel']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Personnel expenses (EUR)"
+        },
+        "depreciation": {
+          "selector": "input[name='expenses.depreciation']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Depreciation expenses (EUR)"
+        },
+        "financial_expenses": {
+          "selector": "input[name='expenses.financial']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Financial expenses (EUR)"
+        }
+      },
+      
+      "profit_loss": {
+        "gross_result": {
+          "selector": "input[name='result.gross']",
+          "type": "currency",
+          "required": false,
+          "validation": "^-?\\d+(\\.\\d{2})?$",
+          "calculated": true,
+          "formula": "total_revenue - total_expenses",
+          "description": "Gross result (profit/loss) (EUR)"
+        },
+        "result_before_tax": {
+          "selector": "input[name='result.beforeTax']",
+          "type": "currency",
+          "required": false,
+          "validation": "^-?\\d+(\\.\\d{2})?$",
+          "description": "Result before tax adjustments (EUR)"
+        },
+        "taxable_result": {
+          "selector": "input[name='result.taxable']",
+          "type": "currency",
+          "required": false,
+          "validation": "^-?\\d+(\\.\\d{2})?$",
+          "description": "Taxable result after adjustments (EUR)"
+        }
+      }
+    },
+    
+    "tax_adjustments": {
+      "non_deductible_expenses": {
+        "entertainment_expenses": {
+          "selector": "input[name='adjustments.entertainment']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Non-deductible entertainment expenses (EUR)"
+        },
+        "excessive_car_expenses": {
+          "selector": "input[name='adjustments.carExpenses']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Excessive company car expenses (EUR)"
+        },
+        "fines_penalties": {
+          "selector": "input[name='adjustments.finesPenalties']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Fines and penalties (non-deductible) (EUR)"
+        }
+      },
+      
+      "deductible_amounts": {
+        "innovation_deduction": {
+          "selector": "input[name='deductions.innovation']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Innovation income deduction (EUR)"
+        },
+        "investment_deduction": {
+          "selector": "input[name='deductions.investment']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Investment deduction (EUR)"
+        },
+        "carried_forward_losses": {
+          "selector": "input[name='deductions.lossCarryForward']",
+          "type": "currency",
+          "required": false,
+          "validation": "^\\d+(\\.\\d{2})?$",
+          "description": "Carried forward losses (EUR)"
+        }
+      }
+    },
+    
+    "tax_calculation": {
+      "corporate_tax_base": {
+        "selector": "input[name='tax.base']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "calculated": true,
+        "readonly": true,
+        "description": "Corporate tax base (automatically calculated)"
+      },
+      "corporate_tax_rate": {
+        "selector": "select[name='tax.rate']",
+        "type": "select",
+        "required": true,
+        "options": ["25%", "20%", "reduced_rate"],
+        "description": "Applicable corporate tax rate"
+      },
+      "corporate_tax_due": {
+        "selector": "input[name='tax.due']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "calculated": true,
+        "readonly": true,
+        "description": "Corporate tax due (automatically calculated)"
+      },
+      "prepayments_made": {
+        "selector": "input[name='tax.prepayments']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "description": "Tax prepayments made during the year (EUR)"
+      },
+      "final_tax_balance": {
+        "selector": "input[name='tax.finalBalance']",
+        "type": "currency",
+        "required": false,
+        "validation": "^-?\\d+(\\.\\d{2})?$",
+        "calculated": true,
+        "readonly": true,
+        "description": "Final tax balance (due/refund) (automatically calculated)"
+      }
+    },
+    
+    "employment_info": {
+      "average_employees": {
+        "selector": "input[name='employees.average']",
+        "type": "number",
+        "required": true,
+        "min_value": 0,
+        "max_value": 100000,
+        "description": "Average number of employees during financial year"
+      },
+      "total_payroll": {
+        "selector": "input[name='payroll.total']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "description": "Total payroll costs (EUR)"
+      },
+      "social_security_contributions": {
+        "selector": "input[name='socialSecurity.contributions']",
+        "type": "currency",
+        "required": false,
+        "validation": "^\\d+(\\.\\d{2})?$",
+        "description": "Social security contributions paid (EUR)"
+      }
+    }
+  },
+  
+  "validation_rules": {
+    "required_fields": [
+      "company_number",
+      "vat_number",
+      "legal_name",
+      "legal_form",
+      "registered_address",
+      "financial_year_start",
+      "financial_year_end",
+      "accounting_period_months",
+      "total_revenue",
+      "total_expenses",
+      "corporate_tax_rate",
+      "average_employees"
+    ],
+    
+    "conditional_requirements": {
+      "innovation_deduction_conditions": {
+        "condition": "innovation_deduction > 0",
+        "description": "Innovation income documentation required for deduction claims"
+      },
+      "loss_carryforward_conditions": {
+        "condition": "carried_forward_losses > 0",
+        "description": "Previous year loss documentation required"
+      }
+    },
+    
+    "calculation_validation": {
+      "gross_result_check": {
+        "rule": "abs(gross_result - (total_revenue - total_expenses)) < 0.01",
+        "error_message": "Gross result calculation error"
+      },
+      "financial_year_duration": {
+        "rule": "financial_year_end > financial_year_start",
+        "error_message": "Financial year end must be after start date"
+      },
+      "reasonable_tax_rate": {
+        "rule": "corporate_tax_rate in ['25%', '20%', 'reduced_rate']",
+        "error_message": "Invalid corporate tax rate selected"
+      },
+      "final_balance_check": {
+        "rule": "final_tax_balance == (corporate_tax_due - prepayments_made)",
+        "error_message": "Final tax balance calculation error"
+      }
+    },
+    
+    "business_logic_validation": {
+      "revenue_expense_ratio": {
+        "rule": "total_expenses <= total_revenue * 2",
+        "warning_message": "Expenses significantly exceed revenue - please verify"
+      },
+      "payroll_consistency": {
+        "rule": "average_employees == 0 or total_payroll > 0",
+        "error_message": "Payroll costs required when employees are declared"
+      },
+      "deduction_limits": {
+        "rule": "innovation_deduction + investment_deduction <= taxable_result",
+        "error_message": "Total deductions cannot exceed taxable result"
+      }
+    }
+  },
+  
+  "submission_flow": {
+    "steps": [
+      {
+        "step": 1,
+        "name": "authentication",
+        "description": "Authenticate using eID card or alternative method"
+      },
+      {
+        "step": 2,
+        "name": "company_identification",
+        "description": "Verify company identification details",
+        "validation_required": true
+      },
+      {
+        "step": 3,
+        "name": "accounting_period",
+        "description": "Set accounting period information",
+        "validation_required": true
+      },
+      {
+        "step": 4,
+        "name": "financial_results",
+        "description": "Enter revenue and expense information",
+        "validation_required": true
+      },
+      {
+        "step": 5,
+        "name": "tax_adjustments",
+        "description": "Apply tax adjustments and deductions",
+        "validation_required": true
+      },
+      {
+        "step": 6,
+        "name": "tax_calculation",
+        "description": "Review tax calculation and prepayments",
+        "validation_required": true
+      },
+      {
+        "step": 7,
+        "name": "employment_information",
+        "description": "Provide employment-related information",
+        "validation_required": true
+      },
+      {
+        "step": 8,
+        "name": "final_review",
+        "description": "Final review of all information",
+        "validation_required": true
+      },
+      {
+        "step": 9,
+        "name": "submit",
+        "description": "Submit corporate tax return (constitutional requirement: manual only)",
+        "automated": false,
+        "manual_action_required": true
+      }
+    ]
+  },
+  
+  "automation_settings": {
+    "max_retry_attempts": 3,
+    "page_load_timeout": 45,
+    "element_wait_timeout": 15,
+    "form_fill_delay": 150,
+    "calculation_wait_time": 3,
+    "screenshot_on_error": true,
+    "audit_trail_required": true,
+    "submission_blocked": true,
+    "manual_review_required": true
+  },
+  
+  "security_settings": {
+    "allowed_domains": [
+      "financien.belgium.be",
+      "myminfi.belgium.be"
+    ],
+    "ssl_verification": true,
+    "data_encryption_required": true,
+    "session_timeout": 2400,
+    "audit_logging": true,
+    "financial_data_protection": true
+  },
+  
+  "submission_deadline": {
+    "standard": "7 months after financial year end",
+    "with_extension": "13 months after financial year end"
+  },
+  
+  "test_data": {
+    "valid_sample": {
+      "company_number": "0123456789",
+      "vat_number": "BE0123456789",
+      "legal_name": "Example Corporation NV",
+      "legal_form": "NV",
+      "registered_address": "Corporate Plaza 1, 1000 Brussels, Belgium",
+      "financial_year_start": "01/01/2023",
+      "financial_year_end": "31/12/2023",
+      "accounting_period_months": 12,
+      "total_revenue": "1500000.00",
+      "total_expenses": "1200000.00",
+      "personnel_expenses": "800000.00",
+      "depreciation": "150000.00",
+      "corporate_tax_rate": "25%",
+      "average_employees": 25,
+      "total_payroll": "800000.00",
+      "prepayments_made": "60000.00"
+    }
+  }
+}

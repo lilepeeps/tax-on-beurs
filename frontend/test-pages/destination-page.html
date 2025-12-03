@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination Page - Belgian Tax Form</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ced4da;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-input.filled {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+        
+        .button:hover {
+            background: #c82333;
+        }
+        
+        .button.success {
+            background: #28a745;
+        }
+        
+        .button.success:hover {
+            background: #218838;
+        }
+        
+        .button.secondary {
+            background: #6c757d;
+        }
+        
+        .button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #667eea;
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .status-bar.show {
+            transform: translateY(0);
+        }
+        
+        .note {
+            background: #e7f3ff;
+            border: 1px solid #b8daff;
+            color: #004085;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        .calculation-result {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 8px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar" id="statusBar">
+        🤖 Ready for Playwright automation
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🇧🇪 Belgian Tax Form - Stock Transactions</h1>
+            <p>Official form for declaring stock transactions and calculating tax obligations</p>
+        </div>
+        
+        <!-- Personal Information Section -->
+        <div class="form-section">
+            <h3>👤 Personal Information</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="taxpayer-name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="taxpayer-name" class="form-input" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="national-number">National Number <span class="required">*</span></label>
+                    <input type="text" id="national-number" class="form-input" placeholder="XX.XX.XX-XXX.XX">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Transaction Details Section -->
+        <div class="form-section">
+            <h3>📈 Transaction Details</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="transaction-date">Transaction Date <span class="required">*</span></label>
+                    <input type="date" id="transaction-date" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="transaction-type">Transaction Type <span class="required">*</span></label>
+                    <select id="transaction-type" class="form-select">
+                        <option value="">Select type...</option>
+                        <option value="BUY">Purchase (BUY)</option>
+                        <option value="SELL">Sale (SELL)</option>
+                        <option value="DIVIDEND">Dividend</option>
+                        <option value="SPLIT">Stock Split</option>
+                        <option value="MERGER">Merger</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="company-name">Company Name <span class="required">*</span></label>
+                    <input type="text" id="company-name" class="form-input" placeholder="e.g., Apple Inc.">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="isin-code">ISIN Code <span class="required">*</span></label>
+                    <input type="text" id="isin-code" class="form-input" placeholder="e.g., US0378331005" maxlength="12">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="quantity">Quantity <span class="required">*</span></label>
+                    <input type="number" id="quantity" class="form-input" placeholder="Number of shares" min="0" step="0.001">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="price-per-share">Price per Share <span class="required">*</span></label>
+                    <input type="number" id="price-per-share" class="form-input" placeholder="0.00" min="0" step="0.01">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="currency">Currency <span class="required">*</span></label>
+                    <select id="currency" class="form-select">
+                        <option value="">Select currency...</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="exchange">Exchange <span class="required">*</span></label>
+                    <input type="text" id="exchange" class="form-input" placeholder="e.g., NASDAQ, NYSE, Xetra">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="broker">Broker/Institution <span class="required">*</span></label>
+                    <input type="text" id="broker" class="form-input" placeholder="e.g., Interactive Brokers, DeGiro">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="total-amount">Total Amount</label>
+                    <input type="number" id="total-amount" class="form-input" placeholder="Calculated automatically" readonly>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tax Calculation Section -->
+        <div class="form-section">
+            <h3>💰 Belgian Tax Calculation</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="instrument-type">Instrument Type</label>
+                    <select id="instrument-type" class="form-select">
+                        <option value="stock">Individual Stock (0.35%)</option>
+                        <option value="etf">ETF/Index Fund (0.12%)</option>
+                        <option value="bond">Government Bond (0.09%)</option>
+                        <option value="other">Other Instrument</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="tax-rate">Tax Rate (%)</label>
+                    <input type="number" id="tax-rate" class="form-input" value="0.35" min="0" max="100" step="0.01" readonly>
+                </div>
+            </div>
+            
+            <div class="calculation-result" id="taxCalculation">
+                Belgian Tax Due: €0.00 (Click "Calculate Tax" to compute)
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <button class="button success" onclick="calculateTax()">🧮 Calculate Tax</button>
+            <button class="button secondary" onclick="clearForm()">🗑️ Clear Form</button>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="form-section" style="text-align: center; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white;">
+            <h3>🎯 Form Actions</h3>
+            <p>Test Playwright automation or submit the form manually</p>
+            
+            <button class="button" onclick="simulatePlaywrightFill()">🤖 Simulate Playwright Fill</button>
+            <button class="button secondary" onclick="validateForm()">✅ Validate Form</button>
+            <a href="source-page.html" class="button secondary">🔙 Back to Source Data</a>
+            
+            <div style="margin-top: 1rem;">
+                <button class="button success" onclick="submitForm()" disabled id="submitBtn">📤 Submit Tax Form</button>
+            </div>
+        </div>
+        
+        <div class="note">
+            <strong>🤖 Playwright Automation Testing:</strong><br>
+            • Use <code>page.fill('#isin-code', 'US0378331005')</code> to fill the ISIN field<br>
+            • Use <code>page.selectOption('#transaction-type', 'BUY')</code> for dropdowns<br>
+            • Use <code>page.click('button:text("Calculate Tax")')</code> for actions<br>
+            • Test form validation with <code>page.locator('.form-input.filled')</code><br>
+            • Extract computed tax value with <code>page.locator('#taxCalculation').textContent()</code>
+        </div>
+    </div>
+    
+    <script>
+        let fillProgress = 0;
+        const totalFields = 10;
+        
+        function showStatus(message, duration = 3000) {
+            const statusBar = document.getElementById('statusBar');
+            statusBar.textContent = message;
+            statusBar.classList.add('show');
+            
+            setTimeout(() => {
+                statusBar.classList.remove('show');
+            }, duration);
+        }
+        
+        function updateProgress() {
+            const filledFields = document.querySelectorAll('.form-input:not([readonly])').length;
+            const completedFields = Array.from(document.querySelectorAll('.form-input:not([readonly])')).filter(input => input.value.trim() !== '').length;
+            
+            const progress = (completedFields / filledFields) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Enable submit button when form is mostly complete
+            const submitBtn = document.getElementById('submitBtn');
+            if (progress > 80) {
+                submitBtn.disabled = false;
+                submitBtn.style.background = '#28a745';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.style.background = '#6c757d';
+            }
+        }
+        
+        function calculateTax() {
+            const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+            const price = parseFloat(document.getElementById('price-per-share').value) || 0;
+            const instrumentType = document.getElementById('instrument-type').value;
+            
+            // Update total amount
+            const totalAmount = quantity * price;
+            document.getElementById('total-amount').value = totalAmount.toFixed(2);
+            
+            // Calculate Belgian tax based on instrument type
+            let taxRate = 0.0035; // Default for stocks (0.35%)
+            let maxTax = 1600; // Default cap
+            
+            switch (instrumentType) {
+                case 'etf':
+                    taxRate = 0.0012; // 0.12%
+                    maxTax = 40;
+                    document.getElementById('tax-rate').value = '0.12';
+                    break;
+                case 'bond':
+                    taxRate = 0.0009; // 0.09%
+                    maxTax = 130;
+                    document.getElementById('tax-rate').value = '0.09';
+                    break;
+                case 'stock':
+                default:
+                    taxRate = 0.0035; // 0.35%
+                    maxTax = 1600;
+                    document.getElementById('tax-rate').value = '0.35';
+                    break;
+            }
+            
+            const calculatedTax = Math.min(totalAmount * taxRate, maxTax);
+            
+            document.getElementById('taxCalculation').innerHTML = `
+                <strong>Belgian Tax Due: €${calculatedTax.toFixed(2)}</strong><br>
+                <small>Calculation: €${totalAmount.toFixed(2)} × ${(taxRate * 100).toFixed(2)}% = €${(totalAmount * taxRate).toFixed(2)} (capped at €${maxTax})</small>
+            `;
+            
+            showStatus('✅ Tax calculated successfully!');
+            updateProgress();
+        }
+        
+        function simulatePlaywrightFill() {
+            showStatus('🤖 Simulating Playwright automation...', 5000);
+            
+            // Simulate data from source page (Transaction #1 - Apple)
+            const sampleData = {
+                'transaction-date': '2024-01-15',
+                'transaction-type': 'BUY',
+                'company-name': 'Apple Inc.',
+                'isin-code': 'US0378331005',
+                'quantity': '100',
+                'price-per-share': '195.20',
+                'currency': 'USD',
+                'exchange': 'NASDAQ',
+                'broker': 'Interactive Brokers'
+            };
+            
+            // Animate filling fields one by one (simulating Playwright)
+            let delay = 0;
+            Object.entries(sampleData).forEach(([fieldId, value], index) => {
+                setTimeout(() => {
+                    const field = document.getElementById(fieldId);
+                    if (field) {
+                        if (field.tagName === 'SELECT') {
+                            field.value = value;
+                        } else {
+                            field.value = '';
+                            // Simulate typing
+                            let charIndex = 0;
+                            const typeInterval = setInterval(() => {
+                                field.value += value[charIndex];
+                                charIndex++;
+                                if (charIndex >= value.length) {
+                                    clearInterval(typeInterval);
+                                    field.classList.add('filled');
+                                    updateProgress();
+                                }
+                            }, 50);
+                        }
+                        field.classList.add('filled');
+                        
+                        // Show progress
+                        if (index === Object.keys(sampleData).length - 1) {
+                            setTimeout(() => {
+                                calculateTax();
+                                showStatus('🎉 Automation completed! Form filled and tax calculated.');
+                            }, 1000);
+                        }
+                    }
+                }, delay);
+                delay += 300;
+            });
+        }
+        
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('.form-input[id]:not([readonly])');
+            let isValid = true;
+            let missingFields = [];
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#dc3545';
+                    isValid = false;
+                    missingFields.push(field.previousElementSibling.textContent.replace(' *', ''));
+                } else {
+                    field.style.borderColor = '#28a745';
+                    field.classList.add('filled');
+                }
+            });
+            
+            if (isValid) {
+                showStatus('✅ Form validation passed! All required fields completed.');
+            } else {
+                showStatus(`❌ Validation failed. Missing: ${missingFields.join(', ')}`);
+            }
+            
+            updateProgress();
+            return isValid;
+        }
+        
+        function clearForm() {
+            document.querySelectorAll('.form-input:not([readonly])').forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+                input.style.borderColor = '#ced4da';
+            });
+            
+            document.querySelectorAll('.form-select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            
+            document.getElementById('taxCalculation').textContent = 'Belgian Tax Due: €0.00 (Click "Calculate Tax" to compute)';
+            document.getElementById('total-amount').value = '';
+            
+            updateProgress();
+            showStatus('🗑️ Form cleared');
+        }
+        
+        function submitForm() {
+            if (validateForm()) {
+                showStatus('📤 Form submitted successfully! (This is a demo)', 5000);
+                // In real implementation, this would submit to the backend
+            }
+        }
+        
+        // Add event listeners for real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.form-input, .form-select').forEach(field => {
+                field.addEventListener('input', updateProgress);
+                field.addEventListener('change', updateProgress);
+            });
+            
+            // Auto-calculate when quantity or price changes
+            document.getElementById('quantity').addEventListener('input', () => {
+                if (document.getElementById('price-per-share').value) {
+                    calculateTax();
+                }
+            });
+            
+            document.getElementById('price-per-share').addEventListener('input', () => {
+                if (document.getElementById('quantity').value) {
+                    calculateTax();
+                }
+            });
+            
+            // Update tax rate when instrument type changes
+            document.getElementById('instrument-type').addEventListener('change', () => {
+                if (document.getElementById('quantity').value && document.getElementById('price-per-share').value) {
+                    calculateTax();
+                }
+            });
+            
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

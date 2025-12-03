@@ -1,0 +1,674 @@
+/* AutomationProgress Component Styles */
+
+.automation-progress {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Header Section */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.progress-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.progress-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.connection-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.connection-dot.connected {
+  background-color: #28a745;
+  box-shadow: 0 0 6px rgba(40, 167, 69, 0.6);
+}
+
+.connection-dot.disconnected {
+  background-color: #dc3545;
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.connection-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.btn-export {
+  padding: 6px 12px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-export:hover {
+  background: #5a6268;
+}
+
+/* Tab System */
+.progress-tabs {
+  margin-bottom: 20px;
+}
+
+.tab-headers {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.tab-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #6c757d;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.tab-header:hover {
+  color: #495057;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.tab-header.active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+  background: rgba(0, 123, 255, 0.05);
+}
+
+.tab-icon {
+  font-size: 1rem;
+}
+
+.tab-label {
+  font-weight: 500;
+}
+
+.tab-badge {
+  background: #dc3545;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 16px;
+  text-align: center;
+}
+
+.tab-content {
+  min-height: 400px;
+}
+
+/* Progress Tab */
+.progress-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.progress-overview {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.progress-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-fill {
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.progress-percentage {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.progress-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-top: 2px;
+}
+
+.progress-details {
+  flex: 1;
+}
+
+.progress-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  border-left: 3px solid #007bff;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Field Progress */
+.field-progress h4 {
+  margin: 0 0 12px 0;
+  color: #495057;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.field-progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #e9ecef;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.field-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #28a745, #20c997);
+  transition: width 0.3s ease;
+  border-radius: 6px;
+}
+
+.field-progress-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+  text-align: center;
+}
+
+/* Actions Tab */
+.actions-tab {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.actions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.actions-header h4 {
+  margin: 0;
+  color: #495057;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.actions-controls {
+  display: flex;
+  align-items: center;
+}
+
+.auto-scroll-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #6c757d;
+  cursor: pointer;
+}
+
+.auto-scroll-label input[type="checkbox"] {
+  margin: 0;
+}
+
+.actions-list {
+  flex: 1;
+  max-height: 500px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+.no-actions {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.action-item {
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.action-item:hover {
+  background: rgba(0, 123, 255, 0.05);
+}
+
+.action-item.expanded {
+  background: rgba(0, 123, 255, 0.08);
+}
+
+.action-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.action-icon {
+  font-size: 1rem;
+  min-width: 20px;
+}
+
+.action-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.action-description {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  font-weight: 500;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.action-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.action-time {
+  font-weight: 500;
+}
+
+.action-duration {
+  color: #495057;
+}
+
+.action-status {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.action-toggle {
+  color: #6c757d;
+  font-size: 0.8rem;
+  min-width: 16px;
+  text-align: center;
+}
+
+.action-details {
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.action-details pre {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 8px;
+  margin: 0;
+  font-size: 0.75rem;
+  color: #495057;
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.action-error {
+  padding: 8px 16px;
+  background: #f8d7da;
+  border-top: 1px solid #e9ecef;
+  color: #721c24;
+  font-size: 0.85rem;
+}
+
+/* Metrics Tab */
+.metrics-tab {
+  padding: 16px 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.metric-card {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.metric-header {
+  background: #f8f9fa;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.metric-header h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-content {
+  padding: 16px;
+}
+
+.metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.metric-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.metric-value.success {
+  color: #28a745;
+}
+
+.metric-value.error {
+  color: #dc3545;
+}
+
+.metric-value.warning {
+  color: #ffc107;
+}
+
+/* Logs Tab */
+.logs-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.logs-section h4 {
+  margin: 0 0 12px 0;
+  color: #495057;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.log-list {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+.no-logs {
+  padding: 20px;
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.log-item {
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+  padding: 12px 16px;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-item.error-log {
+  border-left: 3px solid #dc3545;
+}
+
+.log-item.warning-log {
+  border-left: 3px solid #ffc107;
+}
+
+.log-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.log-icon {
+  font-size: 0.9rem;
+}
+
+.log-time {
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.log-type {
+  font-size: 0.75rem;
+  color: #495057;
+  background: #e9ecef;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.log-message {
+  font-size: 0.85rem;
+  color: #2c3e50;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.log-recovery {
+  font-size: 0.8rem;
+  color: #495057;
+  background: rgba(40, 167, 69, 0.1);
+  padding: 6px 8px;
+  border-radius: 3px;
+  border-left: 3px solid #28a745;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .automation-progress {
+    padding: 16px;
+  }
+  
+  .progress-overview {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .progress-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .tab-headers {
+    flex-wrap: wrap;
+  }
+  
+  .tab-header {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+  
+  .tab-label {
+    display: none;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .action-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .progress-controls {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  
+  .action-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .action-toggle {
+    align-self: flex-end;
+    margin-top: -20px;
+  }
+}
+
+/* Animation for progress updates */
+@keyframes progress-update {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.progress-ring-fill {
+  animation: progress-update 0.3s ease-in-out;
+}
+
+/* Custom scrollbar styles */
+.actions-list::-webkit-scrollbar,
+.log-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.actions-list::-webkit-scrollbar-track,
+.log-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.actions-list::-webkit-scrollbar-thumb,
+.log-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.actions-list::-webkit-scrollbar-thumb:hover,
+.log-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

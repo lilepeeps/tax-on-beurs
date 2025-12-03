@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Belgian Tax Form Browser Automation - Transaction Data Input">
+    <meta name="keywords" content="Belgian tax, stock transactions, tax automation">
+    <title>Transaction Data Input - Belgian Tax Automation</title>
+    
+    <!-- Belgian Responsive Design Framework -->
+    <link rel="stylesheet" href="/static/css/belgian-framework.css">
+    
+    <!-- Form-specific responsive enhancements -->
+    <style>
+        /* Custom styles that extend the framework for this specific form */
+        .transaction-main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .belgian-header-gradient {
+            background: linear-gradient(135deg, var(--belgium-black) 0%, var(--primary-blue) 100%);
+        }
+        
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            background: var(--belgium-yellow);
+            border-radius: var(--border-radius-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-weight-bold);
+            color: var(--belgium-black);
+            font-size: var(--font-size-xl);
+        }
+        
+        /* Enhanced form field styles */
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: var(--spacing-3) var(--spacing-4);
+            border: var(--border-width-1) solid var(--border-gray);
+            border-radius: var(--border-radius-base);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-focus);
+        }
+        
+        .form-input.error,
+        .form-select.error {
+            border-color: var(--error-red);
+        }
+        
+        .form-input.success,
+        .form-select.success {
+            border-color: var(--success-green);
+        }
+        
+        .form-help {
+            font-size: var(--font-size-sm);
+            color: var(--medium-gray);
+            margin-top: var(--spacing-1);
+        }
+        
+        .form-error {
+            color: var(--error-red);
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-1);
+            display: none;
+        }
+        
+        .form-field.has-error .form-error {
+            display: block;
+        }
+        
+        /* Currency and percentage field enhancements */
+        .currency-field,
+        .percentage-field {
+            position: relative;
+        }
+        
+        .currency-field .form-input {
+            padding-left: var(--spacing-8);
+        }
+        
+        .currency-prefix {
+            position: absolute;
+            left: var(--spacing-3);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+            font-weight: var(--font-weight-medium);
+            pointer-events: none;
+        }
+        
+        .percentage-field .form-input {
+            padding-right: var(--spacing-8);
+        }
+        
+        .percentage-suffix {
+            position: absolute;
+            right: var(--spacing-3);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+            font-weight: var(--font-weight-medium);
+            pointer-events: none;
+        }
+        
+        /* Button enhancements */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-3) var(--spacing-6);
+            border: none;
+            border-radius: var(--border-radius-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            gap: var(--spacing-2);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--medium-gray);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--dark-gray);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Loading state */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .transaction-main-container {
+                padding: var(--spacing-2);
+            }
+            
+            .grid-cols-2,
+            .grid-cols-3 {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .flex-row {
+                flex-direction: column !important;
+            }
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .form-input,
+            .form-select,
+            .form-textarea {
+                border-width: 2px;
+            }
+            
+            .btn {
+                border: 2px solid currentColor;
+            }
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: var(--box-shadow-focus);
+        }
+        
+        .form-input.error,
+        .form-select.error {
+            border-color: var(--error-red);
+        }
+        
+        .form-input.success,
+        .form-select.success {
+            border-color: var(--success-green);
+        }
+        
+        .form-help {
+            font-size: var(--font-size-small);
+            color: var(--medium-gray);
+            margin-top: var(--spacing-xs);
+        }
+        
+        .form-error {
+            font-size: var(--font-size-small);
+            color: var(--error-red);
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+        
+        .form-field.has-error .form-error {
+            display: block;
+        }
+        
+        /* Special field styling */
+        .currency-field {
+            position: relative;
+        }
+        
+        .currency-symbol {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+            font-weight: var(--font-weight-medium);
+            pointer-events: none;
+        }
+        
+        .currency-field .form-input {
+            padding-left: 2.5rem;
+        }
+        
+        .percentage-field {
+            position: relative;
+        }
+        
+        .percentage-symbol {
+            position: absolute;
+            right: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+            pointer-events: none;
+        }
+        
+        .percentage-field .form-input {
+            padding-right: 2.5rem;
+        }
+        
+        /* Calculated fields */
+        .calculated-field {
+            background-color: var(--light-gray);
+            border-style: dashed;
+            cursor: not-allowed;
+        }
+        
+        .calculated-indicator {
+            font-size: var(--font-size-small);
+            color: var(--medium-gray);
+            font-style: italic;
+        }
+        
+        /* Submit section */
+        .submit-section {
+            background: var(--light-gray);
+            padding: var(--spacing-xl);
+            margin: 0 calc(-1 * var(--spacing-xl));
+            margin-top: var(--spacing-xl);
+            border-top: 1px solid #E9ECEF;
+        }
+        
+        .submit-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 576px) {
+            .submit-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            border: var(--border-width) solid transparent;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            min-height: 40px;
+            gap: var(--spacing-xs);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background-color: #003366;
+            border-color: #003366;
+        }
+        
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-success {
+            background-color: var(--success-green);
+            color: var(--white);
+            border-color: var(--success-green);
+        }
+        
+        .btn-success:hover:not(:disabled) {
+            background-color: #1E7E34;
+            border-color: #1E7E34;
+        }
+        
+        /* Loading states */
+        .loading {
+            position: relative;
+            color: transparent !important;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            margin: -8px 0 0 -8px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Validation summary */
+        .validation-summary {
+            background: #FFF3CD;
+            border: 1px solid #FFEAA7;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            display: none;
+        }
+        
+        .validation-summary.error {
+            background: #F8D7DA;
+            border-color: #F5C6CB;
+        }
+        
+        .validation-summary.success {
+            background: #D4EDDA;
+            border-color: #C3E6CB;
+        }
+        
+        .validation-summary h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--dark-gray);
+        }
+        
+        .validation-list {
+            list-style-type: none;
+            margin: 0;
+        }
+        
+        .validation-list li {
+            margin-bottom: var(--spacing-xs);
+            padding-left: var(--spacing-md);
+            position: relative;
+        }
+        
+        .validation-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Progress indicator */
+        .progress-indicator {
+            background: var(--white);
+            border: 1px solid #E9ECEF;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .progress-bar {
+            background: var(--light-gray);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease-in-out;
+        }
+        
+        .progress-text {
+            font-size: var(--font-size-small);
+            color: var(--medium-gray);
+            text-align: center;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                margin: var(--spacing-md) auto;
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .form-content {
+                padding: var(--spacing-lg);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--spacing-sm);
+            }
+            
+            .header-title h1 {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --border-width: 2px;
+                --box-shadow-focus: 0 0 0 3px #000000;
+            }
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-light">
+    <!-- Skip navigation for accessibility -->
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="belgian-header-gradient text-white py-6 shadow-md" role="banner">
+        <div class="transaction-main-container">
+            <div class="container flex items-center gap-4">
+                <div class="header-logo" aria-label="Belgian Tax Automation">
+                    BE
+                </div>
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold mb-1">Belgian Tax Form Browser Automation</h1>
+                    <p class="text-sm opacity-90">Stock Transaction Tax Data Input</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main content -->
+    <main id="main-content" class="container py-8" role="main">
+        <div class="transaction-main-container">
+            <!-- Progress indicator -->
+            <div class="bg-white rounded-lg shadow-sm border p-4 mb-6" aria-label="Form completion progress">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-medium text-gray">Progress</span>
+                    <span class="text-sm font-medium text-primary" id="progress-text">0% completed</span>
+                </div>
+                <div class="w-full bg-light rounded-full h-2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="bg-primary h-2 rounded-full transition-all" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Validation summary -->
+            <div class="validation-summary bg-white rounded-lg shadow-sm border p-4 mb-6 hidden" id="validation-summary" role="alert" aria-live="polite">
+                <h4 class="font-semibold mb-3 text-lg" id="validation-title">Validation Results</h4>
+                <ul class="validation-list list-disc pl-5" id="validation-list"></ul>
+            </div>
+            
+            <!-- Transaction form -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="bg-primary text-white p-6">
+                    <h2 class="text-xl font-medium mb-2">Transaction Data Input</h2>
+                    <p class="text-sm opacity-90">
+                        Enter your stock transaction details for Belgian tax reporting. 
+                        All fields marked with * are required.
+                    </p>
+                </div>
+                
+                <form class="p-8" id="transaction-form" novalidate aria-label="Stock transaction data form">
+                    
+                    <!-- Section 1: Basic Transaction Information -->
+                    <section class="form-section mb-8" aria-labelledby="section-basic">
+                        <div class="form-section-header">
+                            <h3 class="form-section-title flex items-center gap-3" id="section-basic">
+                                <span class="w-8 h-8 bg-secondary-blue rounded-full flex items-center justify-center text-white text-sm font-bold" aria-hidden="true">1</span>
+                                Basic Transaction Information
+                            </h3>
+                            <div class="belgian-flag-accent"></div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="form-field flex flex-col">
+                                <label class="font-medium mb-2 text-dark flex items-center gap-1" for="transaction-date">
+                                    Transaction Date
+                                    <span class="text-error text-lg" aria-label="required">*</span>
+                                </label>
+                                <input 
+                                    type="date" 
+                                    class="form-input" 
+                                    id="transaction-date" 
+                                    name="transaction_date"
+                                    required
+                                    aria-describedby="transaction-date-help transaction-date-error"
+                                >
+                                <div class="form-help" id="transaction-date-help">
+                                    The date when the transaction occurred
+                                </div>
+                                <div class="form-error" id="transaction-date-error" role="alert"></div>
+                            </div>
+                            
+                            <div class="form-field flex flex-col">
+                                <label class="font-medium mb-2 text-dark flex items-center gap-1" for="transaction-type">
+                                    Transaction Type
+                                    <span class="text-error text-lg" aria-label="required">*</span>
+                                </label>
+                                <select 
+                                    class="form-select" 
+                                    id="transaction-type" 
+                                    name="transaction_type"
+                                    required
+                                    aria-describedby="transaction-type-help transaction-type-error"
+                                >
+                                    <option value="">Select transaction type</option>
+                                    <option value="BUY">Buy</option>
+                                    <option value="SELL">Sell</option>
+                                    <option value="DIVIDEND">Dividend</option>
+                                    <option value="SPLIT">Stock Split</option>
+                                    <option value="MERGER">Merger</option>
+                                    <option value="SPIN_OFF">Spin-off</option>
+                                </select>
+                                <div class="form-help" id="transaction-type-help">
+                                    Type of stock transaction
+                                </div>
+                                <div class="form-error" id="transaction-type-error" role="alert"></div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Section 2: Instrument Information -->
+                <section class="form-section" aria-labelledby="section-instrument">
+                    <h3 class="section-title" id="section-instrument">
+                        <span class="section-icon" aria-hidden="true">2</span>
+                        Instrument Information
+                    </h3>
+                    
+                    <div class="form-row two-columns">
+                        <div class="form-field">
+                            <label class="form-label" for="stock-symbol">
+                                Stock Symbol
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                id="stock-symbol" 
+                                name="stock_symbol"
+                                maxlength="20"
+                                required
+                                aria-describedby="stock-symbol-help stock-symbol-error"
+                                style="text-transform: uppercase;"
+                            >
+                            <div class="form-help" id="stock-symbol-help">
+                                Stock ticker symbol (e.g., AAPL, AMZN)
+                            </div>
+                            <div class="form-error" id="stock-symbol-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="instrument-name">
+                                Instrument Name
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                id="instrument-name" 
+                                name="instrument_name"
+                                required
+                                aria-describedby="instrument-name-help instrument-name-error"
+                            >
+                            <div class="form-help" id="instrument-name-help">
+                                Full name of the financial instrument
+                            </div>
+                            <div class="form-error" id="instrument-name-error" role="alert"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row three-columns">
+                        <div class="form-field">
+                            <label class="form-label" for="instrument-type">
+                                Instrument Type
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <select 
+                                class="form-select" 
+                                id="instrument-type" 
+                                name="instrument_type"
+                                required
+                                aria-describedby="instrument-type-help instrument-type-error"
+                            >
+                                <option value="">Select instrument type</option>
+                                <option value="STOCK">Stock</option>
+                                <option value="ETF">ETF</option>
+                                <option value="BOND">Bond</option>
+                                <option value="WARRANT">Warrant</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                            <div class="form-help" id="instrument-type-help">
+                                Type of financial instrument for tax calculation
+                            </div>
+                            <div class="form-error" id="instrument-type-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="isin-code">
+                                ISIN Code
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                id="isin-code" 
+                                name="isin_code"
+                                maxlength="12"
+                                pattern="[A-Z]{2}[A-Z0-9]{9}[0-9]"
+                                aria-describedby="isin-code-help isin-code-error"
+                                style="text-transform: uppercase;"
+                            >
+                            <div class="form-help" id="isin-code-help">
+                                12-character ISIN code (optional but recommended)
+                            </div>
+                            <div class="form-error" id="isin-code-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="exchange-type">
+                                Exchange Classification
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <select 
+                                class="form-select" 
+                                id="exchange-type" 
+                                name="exchange_type"
+                                required
+                                aria-describedby="exchange-type-help exchange-type-error"
+                            >
+                                <option value="">Select exchange type</option>
+                                <option value="BELGIAN">Belgian Exchange</option>
+                                <option value="EUROPEAN">European Exchange</option>
+                                <option value="US">US Exchange</option>
+                                <option value="OTHER">Other Exchange</option>
+                            </select>
+                            <div class="form-help" id="exchange-type-help">
+                                Exchange classification affects tax rates
+                            </div>
+                            <div class="form-error" id="exchange-type-error" role="alert"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row two-columns">
+                        <div class="form-field">
+                            <label class="form-label" for="exchange-name">
+                                Exchange Name
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                id="exchange-name" 
+                                name="exchange_name"
+                                required
+                                aria-describedby="exchange-name-help exchange-name-error"
+                            >
+                            <div class="form-help" id="exchange-name-help">
+                                Name of the stock exchange (e.g., NASDAQ, NYSE, Euronext Brussels)
+                            </div>
+                            <div class="form-error" id="exchange-name-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="mic-code">
+                                MIC Code
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                id="mic-code" 
+                                name="market_identifier_code"
+                                maxlength="4"
+                                pattern="[A-Z]{4}"
+                                aria-describedby="mic-code-help mic-code-error"
+                                style="text-transform: uppercase;"
+                            >
+                            <div class="form-help" id="mic-code-help">
+                                4-character Market Identifier Code (optional)
+                            </div>
+                            <div class="form-error" id="mic-code-error" role="alert"></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 3: Financial Details -->
+                <section class="form-section" aria-labelledby="section-financial">
+                    <h3 class="section-title" id="section-financial">
+                        <span class="section-icon" aria-hidden="true">3</span>
+                        Financial Details
+                    </h3>
+                    
+                    <div class="form-row three-columns">
+                        <div class="form-field">
+                            <label class="form-label" for="quantity">
+                                Quantity
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <input 
+                                type="number" 
+                                class="form-input" 
+                                id="quantity" 
+                                name="quantity"
+                                min="0.0001"
+                                step="0.0001"
+                                required
+                                aria-describedby="quantity-help quantity-error"
+                            >
+                            <div class="form-help" id="quantity-help">
+                                Number of shares traded
+                            </div>
+                            <div class="form-error" id="quantity-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="price-per-share">
+                                Price per Share
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <span class="currency-symbol" id="price-currency-symbol">$</span>
+                            <input 
+                                type="number" 
+                                class="form-input" 
+                                id="price-per-share" 
+                                name="price_per_share"
+                                min="0.01"
+                                step="0.01"
+                                required
+                                aria-describedby="price-per-share-help price-per-share-error"
+                            >
+                            <div class="form-help" id="price-per-share-help">
+                                Price per share in original currency
+                            </div>
+                            <div class="form-error" id="price-per-share-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="original-currency">
+                                Original Currency
+                                <span class="required-indicator" aria-label="required">*</span>
+                            </label>
+                            <select 
+                                class="form-select" 
+                                id="original-currency" 
+                                name="original_currency"
+                                required
+                                aria-describedby="original-currency-help original-currency-error"
+                            >
+                                <option value="">Select currency</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="GBP">GBP - British Pound</option>
+                                <option value="CHF">CHF - Swiss Franc</option>
+                                <option value="JPY">JPY - Japanese Yen</option>
+                                <option value="CAD">CAD - Canadian Dollar</option>
+                                <option value="AUD">AUD - Australian Dollar</option>
+                                <option value="SEK">SEK - Swedish Krona</option>
+                                <option value="NOK">NOK - Norwegian Krone</option>
+                                <option value="DKK">DKK - Danish Krone</option>
+                            </select>
+                            <div class="form-help" id="original-currency-help">
+                                Currency of the transaction
+                            </div>
+                            <div class="form-error" id="original-currency-error" role="alert"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row three-columns">
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="broker-fees">
+                                Broker Fees
+                            </label>
+                            <span class="currency-symbol" id="broker-fees-currency-symbol">$</span>
+                            <input 
+                                type="number" 
+                                class="form-input" 
+                                id="broker-fees" 
+                                name="broker_fees"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                aria-describedby="broker-fees-help broker-fees-error"
+                            >
+                            <div class="form-help" id="broker-fees-help">
+                                Broker commission fees
+                            </div>
+                            <div class="form-error" id="broker-fees-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="transaction-fees">
+                                Transaction Fees
+                            </label>
+                            <span class="currency-symbol" id="transaction-fees-currency-symbol">$</span>
+                            <input 
+                                type="number" 
+                                class="form-input" 
+                                id="transaction-fees" 
+                                name="transaction_fees"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                aria-describedby="transaction-fees-help transaction-fees-error"
+                            >
+                            <div class="form-help" id="transaction-fees-help">
+                                Exchange or market fees
+                            </div>
+                            <div class="form-error" id="transaction-fees-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-field percentage-field">
+                            <label class="form-label" for="withholding-tax">
+                                Withholding Tax
+                            </label>
+                            <input 
+                                type="number" 
+                                class="form-input" 
+                                id="withholding-tax" 
+                                name="withholding_tax"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                value="0"
+                                aria-describedby="withholding-tax-help withholding-tax-error"
+                            >
+                            <span class="percentage-symbol">%</span>
+                            <div class="form-help" id="withholding-tax-help">
+                                Withholding tax percentage (if applicable)
+                            </div>
+                            <div class="form-error" id="withholding-tax-error" role="alert"></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section 4: Calculated Values (Read-only) -->
+                <section class="form-section" aria-labelledby="section-calculated">
+                    <h3 class="section-title" id="section-calculated">
+                        <span class="section-icon" aria-hidden="true">4</span>
+                        Calculated Values
+                    </h3>
+                    
+                    <div class="form-row three-columns">
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="total-amount-original">
+                                Total Amount (Original)
+                            </label>
+                            <span class="currency-symbol" id="total-original-currency-symbol">$</span>
+                            <input 
+                                type="text" 
+                                class="form-input calculated-field" 
+                                id="total-amount-original" 
+                                name="total_amount_original"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="total-amount-original-help"
+                            >
+                            <div class="form-help calculated-indicator" id="total-amount-original-help">
+                                Automatically calculated: (quantity × price) + fees
+                            </div>
+                        </div>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="exchange-rate">
+                                Exchange Rate to EUR
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input calculated-field" 
+                                id="exchange-rate" 
+                                name="exchange_rate"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="exchange-rate-help"
+                            >
+                            <div class="form-help calculated-indicator" id="exchange-rate-help">
+                                Automatically retrieved from European Central Bank
+                            </div>
+                        </div>
+                        
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="total-amount-eur">
+                                Total Amount (EUR)
+                            </label>
+                            <span class="currency-symbol">€</span>
+                            <input 
+                                type="text" 
+                                class="form-input calculated-field" 
+                                id="total-amount-eur" 
+                                name="total_amount"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="total-amount-eur-help"
+                            >
+                            <div class="form-help calculated-indicator" id="total-amount-eur-help">
+                                Converted to EUR for Belgian tax calculation
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row three-columns">
+                        <div class="form-field percentage-field">
+                            <label class="form-label" for="applicable-tax-rate">
+                                Belgian Tax Rate
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input calculated-field" 
+                                id="applicable-tax-rate" 
+                                name="applicable_tax_rate"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="applicable-tax-rate-help"
+                            >
+                            <span class="percentage-symbol">%</span>
+                            <div class="form-help calculated-indicator" id="applicable-tax-rate-help">
+                                Based on instrument type and exchange classification
+                            </div>
+                        </div>
+                        
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="calculated-tax">
+                                Calculated Tax
+                            </label>
+                            <span class="currency-symbol">€</span>
+                            <input 
+                                type="text" 
+                                class="form-input calculated-field" 
+                                id="calculated-tax" 
+                                name="calculated_tax"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="calculated-tax-help"
+                            >
+                            <div class="form-help calculated-indicator" id="calculated-tax-help">
+                                Tax amount before applying caps
+                            </div>
+                        </div>
+                        
+                        <div class="form-field currency-field">
+                            <label class="form-label" for="final-tax-amount">
+                                Final Tax Amount
+                            </label>
+                            <span class="currency-symbol">€</span>
+                            <input 
+                                type="text" 
+                                class="form-input calculated-field" 
+                                id="final-tax-amount" 
+                                name="final_tax_amount"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="final-tax-amount-help"
+                                style="font-weight: bold; background-color: #e8f4fd;"
+                            >
+                            <div class="form-help calculated-indicator" id="final-tax-amount-help">
+                                Final Belgian stock transaction tax amount
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Submit section -->
+                <div class="submit-section">
+                    <div class="submit-buttons">
+                        <button type="button" class="btn btn-secondary" id="btn-validate">
+                            <span aria-hidden="true">✓</span>
+                            Validate Data
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="btn-clear">
+                            <span aria-hidden="true">↺</span>
+                            Clear Form
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="btn-submit">
+                            <span aria-hidden="true">💾</span>
+                            Save Transaction
+                        </button>
+                    </div>
+                </div>
+                
+            </form>
+        </div>
+    </main>
+    
+    <!-- JavaScript -->
+    <script>
+        // Transaction form functionality
+        class TransactionForm {
+            constructor() {
+                this.form = document.getElementById('transaction-form');
+                this.progressFill = document.getElementById('progress-fill');
+                this.progressText = document.getElementById('progress-text');
+                this.validationSummary = document.getElementById('validation-summary');
+                
+                this.initializeEventListeners();
+                this.updateCurrencySymbols();
+                this.calculateProgress();
+            }
+            
+            initializeEventListeners() {
+                // Real-time calculation updates
+                const calcTriggers = ['quantity', 'price-per-share', 'broker-fees', 'transaction-fees'];
+                calcTriggers.forEach(id => {
+                    document.getElementById(id)?.addEventListener('input', () => this.calculateTotals());
+                });
+                
+                // Currency change updates
+                document.getElementById('original-currency')?.addEventListener('change', () => {
+                    this.updateCurrencySymbols();
+                    this.calculateTotals();
+                });
+                
+                // Form submission
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                
+                // Button handlers
+                document.getElementById('btn-validate')?.addEventListener('click', () => this.validateForm());
+                document.getElementById('btn-clear')?.addEventListener('click', () => this.clearForm());
+                
+                // Progress tracking
+                const formInputs = this.form.querySelectorAll('input[required], select[required]');
+                formInputs.forEach(input => {
+                    input.addEventListener('input', () => this.calculateProgress());
+                    input.addEventListener('change', () => this.calculateProgress());
+                });
+                
+                // Real-time validation
+                const allInputs = this.form.querySelectorAll('input, select');
+                allInputs.forEach(input => {
+                    input.addEventListener('blur', () => this.validateField(input));
+                });
+            }
+            
+            updateCurrencySymbols() {
+                const currency = document.getElementById('original-currency').value;
+                const currencySymbols = {
+                    'EUR': '€',
+                    'USD': '$',
+                    'GBP': '£',
+                    'CHF': 'Fr',
+                    'JPY': '¥',
+                    'CAD': 'C$',
+                    'AUD': 'A$',
+                    'SEK': 'kr',
+                    'NOK': 'kr',
+                    'DKK': 'kr'
+                };
+                
+                const symbol = currencySymbols[currency] || '$';
+                
+                // Update all currency symbols except EUR fields
+                ['price-currency-symbol', 'broker-fees-currency-symbol', 
+                 'transaction-fees-currency-symbol', 'total-original-currency-symbol'].forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) element.textContent = symbol;
+                });
+            }
+            
+            calculateTotals() {
+                const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+                const price = parseFloat(document.getElementById('price-per-share').value) || 0;
+                const brokerFees = parseFloat(document.getElementById('broker-fees').value) || 0;
+                const transactionFees = parseFloat(document.getElementById('transaction-fees').value) || 0;
+                
+                if (quantity > 0 && price > 0) {
+                    const subtotal = quantity * price;
+                    const totalWithFees = subtotal + brokerFees + transactionFees;
+                    
+                    document.getElementById('total-amount-original').value = totalWithFees.toFixed(2);
+                    
+                    // Simulate exchange rate lookup (in real app, this would be an API call)
+                    this.updateExchangeRate(totalWithFees);
+                }
+            }
+            
+            async updateExchangeRate(originalAmount) {
+                const currency = document.getElementById('original-currency').value;
+                const exchangeRateField = document.getElementById('exchange-rate');
+                const totalEurField = document.getElementById('total-amount-eur');
+                
+                if (currency === 'EUR') {
+                    exchangeRateField.value = '1.0000';
+                    totalEurField.value = originalAmount.toFixed(2);
+                } else if (currency) {
+                    // Simulate API call - in real implementation, call the currency conversion API
+                    try {
+                        exchangeRateField.value = 'Loading...';
+                        totalEurField.value = 'Loading...';
+                        
+                        // Simulate network delay
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                        
+                        // Mock exchange rates (replace with actual API call)
+                        const mockRates = {
+                            'USD': 0.92,
+                            'GBP': 1.17,
+                            'CHF': 1.08,
+                            'JPY': 0.0062,
+                            'CAD': 0.68,
+                            'AUD': 0.61,
+                            'SEK': 0.084,
+                            'NOK': 0.086,
+                            'DKK': 0.134
+                        };
+                        
+                        const rate = mockRates[currency] || 1;
+                        const eurAmount = originalAmount * rate;
+                        
+                        exchangeRateField.value = rate.toFixed(4);
+                        totalEurField.value = eurAmount.toFixed(2);
+                        
+                        this.calculateTax(eurAmount);
+                        
+                    } catch (error) {
+                        exchangeRateField.value = 'Error';
+                        totalEurField.value = 'Error';
+                        console.error('Exchange rate lookup failed:', error);
+                    }
+                }
+            }
+            
+            calculateTax(eurAmount) {
+                const instrumentType = document.getElementById('instrument-type').value;
+                const exchangeType = document.getElementById('exchange-type').value;
+                const transactionType = document.getElementById('transaction-type').value;
+                
+                if (!instrumentType || !exchangeType || !['BUY', 'SELL'].includes(transactionType)) {
+                    this.clearTaxFields();
+                    return;
+                }
+                
+                // Belgian stock transaction tax rates
+                const taxRates = {
+                    'STOCK': {
+                        'BELGIAN': 0.0035,
+                        'EUROPEAN': 0.0035,
+                        'US': 0.0035,
+                        'OTHER': 0.0035
+                    },
+                    'ETF': {
+                        'BELGIAN': 0.0012,
+                        'EUROPEAN': 0.0012,
+                        'US': 0.0012,
+                        'OTHER': 0.0012
+                    },
+                    'BOND': {
+                        'BELGIAN': 0.0009,
+                        'EUROPEAN': 0.0009,
+                        'US': 0.0009,
+                        'OTHER': 0.0009
+                    }
+                };
+                
+                const taxCaps = {
+                    'STOCK': 1600,
+                    'ETF': 40,
+                    'BOND': 1300
+                };
+                
+                const rate = taxRates[instrumentType]?.[exchangeType] || 0;
+                const calculatedTax = eurAmount * rate;
+                const cap = taxCaps[instrumentType] || 1600;
+                const finalTax = Math.min(calculatedTax, cap);
+                
+                document.getElementById('applicable-tax-rate').value = (rate * 100).toFixed(2);
+                document.getElementById('calculated-tax').value = calculatedTax.toFixed(2);
+                document.getElementById('final-tax-amount').value = finalTax.toFixed(2);
+            }
+            
+            clearTaxFields() {
+                ['applicable-tax-rate', 'calculated-tax', 'final-tax-amount'].forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+            }
+            
+            calculateProgress() {
+                const requiredFields = this.form.querySelectorAll('input[required], select[required]');
+                let completed = 0;
+                
+                requiredFields.forEach(field => {
+                    if (field.value.trim() !== '') {
+                        completed++;
+                    }
+                });
+                
+                const progress = (completed / requiredFields.length) * 100;
+                this.progressFill.style.width = `${progress}%`;
+                this.progressText.textContent = `${Math.round(progress)}% completed`;
+            }
+            
+            validateField(field) {
+                const fieldContainer = field.closest('.form-field');
+                const errorElement = fieldContainer.querySelector('.form-error');
+                let isValid = true;
+                let errorMessage = '';
+                
+                // Required field validation
+                if (field.hasAttribute('required') && !field.value.trim()) {
+                    isValid = false;
+                    errorMessage = 'This field is required';
+                }
+                
+                // Pattern validation
+                if (field.value && field.hasAttribute('pattern')) {
+                    const pattern = new RegExp(field.getAttribute('pattern'));
+                    if (!pattern.test(field.value)) {
+                        isValid = false;
+                        errorMessage = this.getPatternErrorMessage(field);
+                    }
+                }
+                
+                // Custom validations
+                if (field.value) {
+                    switch (field.id) {
+                        case 'transaction-date':
+                            const date = new Date(field.value);
+                            const today = new Date();
+                            if (date > today) {
+                                isValid = false;
+                                errorMessage = 'Transaction date cannot be in the future';
+                            }
+                            break;
+                            
+                        case 'quantity':
+                        case 'price-per-share':
+                            const value = parseFloat(field.value);
+                            if (value <= 0) {
+                                isValid = false;
+                                errorMessage = 'Value must be greater than 0';
+                            }
+                            break;
+                            
+                        case 'isin-code':
+                            if (field.value.length !== 12) {
+                                isValid = false;
+                                errorMessage = 'ISIN code must be exactly 12 characters';
+                            }
+                            break;
+                            
+                        case 'mic-code':
+                            if (field.value.length !== 4) {
+                                isValid = false;
+                                errorMessage = 'MIC code must be exactly 4 characters';
+                            }
+                            break;
+                    }
+                }
+                
+                // Update UI
+                field.classList.toggle('error', !isValid);
+                field.classList.toggle('success', isValid && field.value.trim());
+                fieldContainer.classList.toggle('has-error', !isValid);
+                
+                if (errorElement) {
+                    errorElement.textContent = errorMessage;
+                }
+                
+                return isValid;
+            }
+            
+            getPatternErrorMessage(field) {
+                switch (field.id) {
+                    case 'isin-code':
+                        return 'ISIN code format: 2 letters + 9 alphanumeric + 1 digit';
+                    case 'mic-code':
+                        return 'MIC code format: 4 uppercase letters';
+                    default:
+                        return 'Invalid format';
+                }
+            }
+            
+            validateForm() {
+                let isValid = true;
+                const fields = this.form.querySelectorAll('input, select');
+                
+                fields.forEach(field => {
+                    if (!this.validateField(field) && field.hasAttribute('required')) {
+                        isValid = false;
+                    }
+                });
+                
+                this.showValidationSummary(isValid);
+                return isValid;
+            }
+            
+            showValidationSummary(isValid, customMessage = null) {
+                const summary = this.validationSummary;
+                const title = document.getElementById('validation-title');
+                const list = document.getElementById('validation-list');
+                
+                summary.className = 'validation-summary ' + (isValid ? 'success' : 'error');
+                summary.style.display = 'block';
+                
+                if (customMessage) {
+                    title.textContent = customMessage.title || 'Validation Results';
+                    list.innerHTML = customMessage.items.map(item => `<li>${item}</li>`).join('');
+                } else if (isValid) {
+                    title.textContent = 'Validation Successful';
+                    list.innerHTML = '<li>All required fields are completed correctly</li>';
+                } else {
+                    title.textContent = 'Validation Errors Found';
+                    const errors = [];
+                    
+                    this.form.querySelectorAll('.has-error input[required], .has-error select[required]').forEach(field => {
+                        const label = field.closest('.form-field').querySelector('.form-label').textContent.trim();
+                        errors.push(`${label.replace('*', '').trim()}: Please correct the error`);
+                    });
+                    
+                    list.innerHTML = errors.map(error => `<li>${error}</li>`).join('');
+                }
+                
+                // Auto-hide after 5 seconds for success messages
+                if (isValid) {
+                    setTimeout(() => {
+                        summary.style.display = 'none';
+                    }, 5000);
+                }
+            }
+            
+            async handleSubmit(event) {
+                event.preventDefault();
+                
+                const submitButton = document.getElementById('btn-submit');
+                const originalText = submitButton.innerHTML;
+                
+                try {
+                    // Validate form
+                    if (!this.validateForm()) {
+                        return;
+                    }
+                    
+                    // Show loading state
+                    submitButton.innerHTML = '<span class="loading"></span> Saving...';
+                    submitButton.disabled = true;
+                    
+                    // Collect form data
+                    const formData = new FormData(this.form);
+                    const data = Object.fromEntries(formData);
+                    
+                    // Convert numeric fields
+                    ['quantity', 'price_per_share', 'broker_fees', 'transaction_fees', 'withholding_tax'].forEach(field => {
+                        if (data[field]) {
+                            data[field] = parseFloat(data[field]);
+                        }
+                    });
+                    
+                    // Add calculated values
+                    data.total_amount = parseFloat(document.getElementById('total-amount-eur').value) || null;
+                    data.exchange_rate = parseFloat(document.getElementById('exchange-rate').value) || null;
+                    data.applicable_tax_rate = parseFloat(document.getElementById('applicable-tax-rate').value) || null;
+                    data.calculated_tax = parseFloat(document.getElementById('calculated-tax').value) || null;
+                    data.final_tax_amount = parseFloat(document.getElementById('final-tax-amount').value) || null;
+                    
+                    // Submit to API
+                    const response = await fetch('/api/v1/transactions/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        this.showValidationSummary(true, {
+                            title: 'Transaction Saved Successfully',
+                            items: [
+                                `Transaction ID: ${result.transaction.transaction_id}`,
+                                `Final Tax Amount: €${result.transaction.final_tax_amount}`,
+                                'Ready for Belgian tax form automation'
+                            ]
+                        });
+                        
+                        // Optional: Reset form or redirect
+                        // this.clearForm();
+                        
+                    } else {
+                        throw new Error(result.error || 'Failed to save transaction');
+                    }
+                    
+                } catch (error) {
+                    console.error('Form submission error:', error);
+                    this.showValidationSummary(false, {
+                        title: 'Submission Failed',
+                        items: [error.message || 'An unexpected error occurred']
+                    });
+                    
+                } finally {
+                    // Restore button state
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                }
+            }
+            
+            clearForm() {
+                if (confirm('Are you sure you want to clear all form data?')) {
+                    this.form.reset();
+                    this.clearTaxFields();
+                    this.updateCurrencySymbols();
+                    this.calculateProgress();
+                    this.validationSummary.style.display = 'none';
+                    
+                    // Remove validation states
+                    this.form.querySelectorAll('.error, .success, .has-error').forEach(element => {
+                        element.classList.remove('error', 'success', 'has-error');
+                    });
+                }
+            }
+        }
+        
+        // Initialize form when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new TransactionForm();
+        });
+        
+        // Service Worker registration for offline support (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('Service Worker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

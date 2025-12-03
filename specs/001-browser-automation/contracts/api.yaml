@@ -1,0 +1,681 @@
+openapi: 3.0.3
+info:
+  title: Belgian Tax Form Browser Automation API
+  description: Localhost API for secure data input and browser automation control
+  version: 1.0.0
+  contact:
+    name: HVECORE Tax Automation
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+
+security:
+  - sessionAuth: []
+
+paths:
+  # Health and System Endpoints
+  /health:
+    get:
+      summary: System health check
+      description: Verify API and dependencies are running
+      operationId: getHealth
+      tags: ["System"]
+      responses:
+        '200':
+          description: System is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  # Transaction Data Management
+  /api/transactions:
+    get:
+      summary: List transaction data
+      description: Retrieve all transaction data for current session
+      operationId: getTransactions
+      tags: ["Transactions"]
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TransactionData'
+    post:
+      summary: Create transaction data
+      description: Add new stock transaction data for form population
+      operationId: createTransaction
+      tags: ["Transactions"]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransactionRequest'
+      responses:
+        '201':
+          description: Transaction created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionData'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /api/transactions/{transaction_id}:
+    put:
+      summary: Update transaction data
+      description: Modify existing transaction data
+      operationId: updateTransaction
+      tags: ["Transactions"]
+      parameters:
+        - name: transaction_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTransactionRequest'
+      responses:
+        '200':
+          description: Transaction updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionData'
+        '404':
+          description: Transaction not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      summary: Delete transaction data
+      description: Remove transaction data from session
+      operationId: deleteTransaction
+      tags: ["Transactions"]
+      parameters:
+        - name: transaction_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Transaction deleted successfully
+        '404':
+          description: Transaction not found
+
+  # Browser Automation Control
+  /api/automation/sessions:
+    post:
+      summary: Start automation session
+      description: Initialize browser automation session with transaction data
+      operationId: startAutomationSession
+      tags: ["Automation"]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartAutomationRequest'
+      responses:
+        '201':
+          description: Automation session started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomationSession'
+        '400':
+          description: Invalid automation configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /api/automation/sessions/{session_id}:
+    get:
+      summary: Get automation session status
+      description: Retrieve current status and progress of automation session
+      operationId: getAutomationSession
+      tags: ["Automation"]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Session status retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomationSession'
+        '404':
+          description: Session not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/automation/sessions/{session_id}/pause:
+    post:
+      summary: Pause automation session
+      description: Pause currently running automation session
+      operationId: pauseAutomationSession
+      tags: ["Automation"]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Session paused successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomationSession'
+        '409':
+          description: Session cannot be paused in current state
+
+  /api/automation/sessions/{session_id}/resume:
+    post:
+      summary: Resume automation session
+      description: Resume paused automation session
+      operationId: resumeAutomationSession
+      tags: ["Automation"]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Session resumed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomationSession'
+        '409':
+          description: Session cannot be resumed in current state
+
+  /api/automation/sessions/{session_id}/cancel:
+    post:
+      summary: Cancel automation session
+      description: Stop and cancel automation session
+      operationId: cancelAutomationSession
+      tags: ["Automation"]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Session cancelled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomationSession'
+
+  # Form Configuration Management
+  /api/form-mappings:
+    get:
+      summary: List form field mappings
+      description: Get available form mappings for Belgian tax forms
+      operationId: getFormMappings
+      tags: ["Configuration"]
+      parameters:
+        - name: form_version
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of form mappings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FormMapping'
+
+  # Audit and Logging
+  /api/audit/sessions/{session_id}:
+    get:
+      summary: Get session audit log
+      description: Retrieve non-sensitive audit entries for automation session
+      operationId: getSessionAuditLog
+      tags: ["Audit"]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Audit log retrieved
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditEntry'
+
+  # WebSocket Endpoint for Real-time Updates
+  /ws/automation/{session_id}:
+    get:
+      summary: WebSocket for real-time automation updates
+      description: WebSocket endpoint for receiving real-time progress and status updates
+      operationId: automationWebSocket
+      tags: ["Real-time"]
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+
+# Component Schemas
+components:
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session_id
+
+  schemas:
+    # System Schemas
+    HealthResponse:
+      type: object
+      required: [status, timestamp, version]
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unhealthy]
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: string
+        dependencies:
+          type: object
+          properties:
+            database:
+              type: string
+              enum: [connected, disconnected]
+            browser:
+              type: string
+              enum: [available, unavailable]
+
+    ErrorResponse:
+      type: object
+      required: [error, message, timestamp]
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        details:
+          type: object
+
+    ValidationError:
+      type: object
+      required: [error, message, validation_errors]
+      properties:
+        error:
+          type: string
+          enum: [validation_error]
+        message:
+          type: string
+        validation_errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+              code:
+                type: string
+
+    # Transaction Data Schemas
+    TransactionData:
+      type: object
+      required: [id, transaction_date, transaction_type, stock_symbol, quantity, price_per_share, total_amount]
+      properties:
+        id:
+          type: integer
+        session_id:
+          type: string
+          format: uuid
+        transaction_date:
+          type: string
+          format: date
+        transaction_type:
+          type: string
+          enum: [BUY, SELL, DIVIDEND, SPLIT]
+        stock_symbol:
+          type: string
+          maxLength: 10
+        quantity:
+          type: number
+          multipleOf: 0.000001
+          minimum: 0.000001
+        price_per_share:
+          type: number
+          multipleOf: 0.01
+          minimum: 0.01
+        total_amount:
+          type: number
+          multipleOf: 0.01
+          minimum: 0.01
+        currency:
+          type: string
+          enum: [EUR, USD, GBP, CAD, JPY]
+          default: EUR
+        exchange_rate:
+          type: number
+          multipleOf: 0.0001
+          minimum: 0.0001
+        broker_fees:
+          type: number
+          multipleOf: 0.01
+          minimum: 0
+          default: 0
+        tax_country:
+          type: string
+          maxLength: 3
+        validated:
+          type: boolean
+          default: false
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CreateTransactionRequest:
+      type: object
+      required: [session_id, transaction_date, transaction_type, stock_symbol, quantity, price_per_share]
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        transaction_date:
+          type: string
+          format: date
+        transaction_type:
+          type: string
+          enum: [BUY, SELL, DIVIDEND, SPLIT]
+        stock_symbol:
+          type: string
+          maxLength: 10
+        quantity:
+          type: number
+          multipleOf: 0.000001
+          minimum: 0.000001
+        price_per_share:
+          type: number
+          multipleOf: 0.01
+          minimum: 0.01
+        currency:
+          type: string
+          enum: [EUR, USD, GBP, CAD, JPY]
+          default: EUR
+        exchange_rate:
+          type: number
+          multipleOf: 0.0001
+          minimum: 0.0001
+        broker_fees:
+          type: number
+          multipleOf: 0.01
+          minimum: 0
+          default: 0
+        tax_country:
+          type: string
+          maxLength: 3
+
+    UpdateTransactionRequest:
+      type: object
+      properties:
+        transaction_date:
+          type: string
+          format: date
+        transaction_type:
+          type: string
+          enum: [BUY, SELL, DIVIDEND, SPLIT]
+        stock_symbol:
+          type: string
+          maxLength: 10
+        quantity:
+          type: number
+          multipleOf: 0.000001
+          minimum: 0.000001
+        price_per_share:
+          type: number
+          multipleOf: 0.01
+          minimum: 0.01
+        currency:
+          type: string
+          enum: [EUR, USD, GBP, CAD, JPY]
+        exchange_rate:
+          type: number
+          multipleOf: 0.0001
+          minimum: 0.0001
+        broker_fees:
+          type: number
+          multipleOf: 0.01
+          minimum: 0
+        tax_country:
+          type: string
+          maxLength: 3
+
+    # Automation Schemas  
+    AutomationSession:
+      type: object
+      required: [id, browser_type, status, progress_percentage]
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+        browser_type:
+          type: string
+          enum: [chrome, firefox, edge]
+        form_url:
+          type: string
+          format: uri
+        status:
+          type: string
+          enum: [INITIALIZING, RUNNING, PAUSED, COMPLETED, FAILED, CANCELLED]
+        progress_percentage:
+          type: integer
+          minimum: 0
+          maximum: 100
+        current_field:
+          type: string
+        total_fields:
+          type: integer
+          minimum: 0
+        completed_fields:
+          type: integer
+          minimum: 0
+        failed_fields:
+          type: array
+          items:
+            type: object
+            properties:
+              field_name:
+                type: string
+              error:
+                type: string
+        automation_settings:
+          type: object
+          properties:
+            speed:
+              type: string
+              enum: [slow, normal, fast]
+              default: normal
+            timeout_seconds:
+              type: integer
+              minimum: 5
+              maximum: 60
+              default: 30
+            headless:
+              type: boolean
+              default: false
+        error_message:
+          type: string
+        paused_by_user:
+          type: boolean
+        started_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        last_activity:
+          type: string
+          format: date-time
+
+    StartAutomationRequest:
+      type: object
+      required: [transaction_session_id, browser_type, form_url]
+      properties:
+        transaction_session_id:
+          type: string
+          format: uuid
+        browser_type:
+          type: string
+          enum: [chrome, firefox, edge]
+        form_url:
+          type: string
+          format: uri
+        automation_settings:
+          type: object
+          properties:
+            speed:
+              type: string
+              enum: [slow, normal, fast]
+              default: normal
+            timeout_seconds:
+              type: integer
+              minimum: 5
+              maximum: 60
+              default: 30
+            headless:
+              type: boolean
+              default: false
+
+    # Configuration Schemas
+    FormMapping:
+      type: object
+      required: [id, form_version, field_name, data_source, active]
+      properties:
+        id:
+          type: integer
+        form_version:
+          type: string
+        field_name:
+          type: string
+        css_selector:
+          type: string
+        xpath_selector:
+          type: string
+        fallback_selectors:
+          type: array
+          items:
+            type: string
+        data_source:
+          type: string
+        data_transform:
+          type: string
+        required:
+          type: boolean
+        validation_pattern:
+          type: string
+        description:
+          type: string
+        active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    # Audit Schemas
+    AuditEntry:
+      type: object
+      required: [id, session_id, action_type, action_status, timestamp]
+      properties:
+        id:
+          type: integer
+        session_id:
+          type: string
+          format: uuid
+        action_type:
+          type: string
+          enum: [FIELD_POPULATE, USER_PAUSE, USER_RESUME, USER_CANCEL, ERROR_RECOVERY, SESSION_START, SESSION_END]
+        target_field:
+          type: string
+        action_status:
+          type: string
+          enum: [SUCCESS, FAILED, USER_INTERVENTION]
+        error_code:
+          type: string
+        user_action:
+          type: boolean
+        automation_step:
+          type: integer
+          minimum: 1
+        duration_ms:
+          type: integer
+          minimum: 0
+        browser_info:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        notes:
+          type: string
+          maxLength: 500

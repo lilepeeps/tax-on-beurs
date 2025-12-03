@@ -1,50 +1,39 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report:
+Version change: Initial → 1.0.0
+Added sections: Tax on Beurs Constitution with 5 core principles
+Templates requiring updates: ✅ updated
+Follow-up TODOs: None
+-->
+
+# Tax on Beurs Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Security-First Development
+All components MUST prioritize user data protection and system security. Tax form data is highly sensitive and requires encryption at rest and in transit. No user credentials, tax data, or personal information shall be logged or stored permanently. All browser automation MUST use secure session handling with automatic cleanup.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Reliability & Error Handling
+Browser automation MUST be fault-tolerant with comprehensive error handling. System MUST gracefully handle network timeouts, page load failures, and form validation errors. All operations MUST include retry mechanisms with exponential backoff. User MUST always receive clear feedback on operation status and any failures.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Compliance & Auditability
+All tax form interactions MUST comply with Belgian tax authority requirements and data protection regulations (GDPR). System MUST maintain audit logs of all operations (excluding sensitive data). Code MUST be documented for regulatory review. No automated submission without explicit user confirmation.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Modular Browser Automation
+Browser automation MUST be built with modular, reusable components. Each form field interaction MUST be independently testable. Browser drivers and selectors MUST be configurable and easily updatable. Support multiple browsers (Chrome, Firefox, Edge) with consistent behavior.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. User Experience & Transparency
+User interface MUST provide clear visibility into automation progress and actions taken. Users MUST maintain full control with ability to pause, review, and modify automated actions. No "black box" operations - all form population actions MUST be visible and verifiable by the user before submission.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Security Requirements
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+All development MUST follow secure coding practices for handling sensitive financial data. Browser automation MUST use headless modes for production with secure session management. Dependencies MUST be regularly updated and scanned for vulnerabilities. No hardcoded credentials or API keys in source code.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Technology Standards
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Python-first development with Playwright preferred for browser automation (Selenium as fallback). Virtual environment isolation required for all development. Type hints and comprehensive docstrings mandatory. Configuration-driven approach for form field mappings and browser settings.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Any changes to core principles require documentation, approval, and migration plan. All pull requests MUST verify compliance with security and reliability principles. Development complexity MUST be justified against user security and experience benefits.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-01 | **Last Amended**: 2025-12-01

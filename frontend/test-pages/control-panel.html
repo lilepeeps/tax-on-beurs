@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright Control Panel</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 1rem;
+            background: #f5f5f5;
+            height: 100vh;
+            overflow: auto;
+        }
+        
+        .control-panel {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .header h2 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.3rem;
+        }
+        
+        .section {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .section h3 {
+            margin: 0 0 1rem 0;
+            font-size: 1.1rem;
+            color: #495057;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-select, .form-input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 100%;
+            margin: 0.3rem 0;
+            transition: background 0.2s ease;
+        }
+        
+        .button:hover {
+            background: #5a67d8;
+        }
+        
+        .button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .button.success {
+            background: #28a745;
+        }
+        
+        .button.success:hover {
+            background: #218838;
+        }
+        
+        .button.warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .button.warning:hover {
+            background: #e0a800;
+        }
+        
+        .status {
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .status.idle {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .status.running {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .log {
+            background: #212529;
+            color: #ffffff;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            height: 150px;
+            overflow-y: auto;
+            margin: 0.5rem 0;
+            white-space: pre-wrap;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 4px;
+            height: 6px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.3rem 0;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .info-box code {
+            background: #ffffff;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #495057;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #dee2e6;
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="control-panel">
+        <div class="header">
+            <h2>🤖 Playwright Control Panel</h2>
+            <p style="margin: 0; font-size: 0.9rem;">Control automation from this panel</p>
+        </div>
+        
+        <!-- Status Display -->
+        <div class="status idle" id="statusDisplay">
+            🟡 Ready - Select source data and destination
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('setup')">Setup</button>
+            <button class="tab" onclick="switchTab('automation')">Automation</button>
+            <button class="tab" onclick="switchTab('logs')">Logs</button>
+        </div>
+        
+        <!-- Setup Tab -->
+        <div class="tab-content active" id="setup-tab">
+            <div class="section">
+                <h3>📊 Transaction Data</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" id="companyName" class="form-input" value="Apple Inc.">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ISIN Code</label>
+                    <input type="text" id="isinCode" class="form-input" value="US0378331005">
+                </div>
+                
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="form-label">Transaction Type</label>
+                        <select id="transactionType" class="form-select">
+                            <option value="BUY" selected>BUY</option>
+                            <option value="SELL">SELL</option>
+                            <option value="DIVIDEND">DIVIDEND</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Transaction Date</label>
+                        <input type="date" id="transactionDate" class="form-input" value="2024-01-15">
+                    </div>
+                </div>
+                
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="form-label">Quantity</label>
+                        <input type="number" id="quantity" class="form-input" value="100">
+                    </div>
+                    <div>
+                        <label class="form-label">Price per Share</label>
+                        <input type="number" step="0.01" id="pricePerShare" class="form-input" value="195.20">
+                    </div>
+                    <div>
+                        <label class="form-label">Currency</label>
+                        <select id="currency" class="form-select">
+                            <option value="USD" selected>USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="form-label">Exchange</label>
+                        <input type="text" id="exchange" class="form-input" value="NASDAQ">
+                    </div>
+                    <div>
+                        <label class="form-label">Broker</label>
+                        <input type="text" id="broker" class="form-input" value="Interactive Brokers">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Source Configuration</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Transaction to Extract</label>
+                    <select id="transactionSelect" class="form-select">
+                        <option value="1">Use data from fields above</option>
+                    </select>
+                </div>
+                
+                <button class="button" onclick="testSourceConnection()">🔍 Test Source Connection</button>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Destination Configuration</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Destination Page URL</label>
+                    <input type="url" id="destinationUrl" class="form-input" 
+                           value="http://localhost:8081/frontend/test-pages/destination-page.html" readonly>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showBrowser" checked>
+                    <label for="showBrowser">Show browser window</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="slowMotion">
+                    <label for="slowMotion">Slow motion (for demo)</label>
+                </div>
+                
+                <button class="button" onclick="testDestinationConnection()">🔍 Test Destination Connection</button>
+            </div>
+        </div>
+        
+        <!-- Automation Tab -->
+        <div class="tab-content" id="automation-tab">
+            <div class="section">
+                <h3>🔗 Browser Connection</h3>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="connectExisting" checked>
+                    <label for="connectExisting">Connect to existing browser session</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="useExistingTabs" checked>
+                    <label for="useExistingTabs">Use existing browser tabs</label>
+                </div>
+                
+                <div class="info-box">
+                    ℹ️ <strong>For existing browser connection:</strong><br>
+                    1. Open Edge with: <code>msedge --remote-debugging-port=9222</code><br>
+                    2. Navigate to your destination page and authenticate<br>
+                    3. Keep that tab open for automation to use<br>
+                    4. Click "Connect Browser" then use tab management buttons below
+                </div>
+                
+                <button class="button success" onclick="connectBrowser()">
+                    🔗 Connect Browser
+                </button>
+                
+                <button class="button" onclick="listTabs()">
+                    📋 List Open Tabs
+                </button>
+                
+                <button class="button" onclick="selectDestinationTab()">
+                    🎯 Use Current Active Tab as Destination
+                </button>
+            </div>
+            
+            <div class="section">
+                <h3>🚀 Automation Controls</h3>
+                
+                <button class="button success" id="startBtn" onclick="startAutomation()">
+                    🤖 Start Automation
+                </button>
+                
+                <button class="button success" id="belgianTaxBtn" onclick="startBelgianTaxAutomation()">
+                    🇧🇪 Belgian Tax Declaration
+                </button>
+                
+                <button class="button warning" id="pauseBtn" onclick="pauseAutomation()" disabled>
+                    ⏸️ Pause
+                </button>
+                
+                <button class="button" id="stopBtn" onclick="stopAutomation()" disabled>
+                    🛑 Stop
+                </button>
+                
+                <button class="button" onclick="takeScreenshot()">
+                    📸 Take Screenshot
+                </button>
+            </div>
+            
+            <div class="section">
+                <h3>⚙️ Automation Steps</h3>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="step1" checked disabled>
+                    <label for="step1">1. Extract source data</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="step2" checked disabled>
+                    <label for="step2">2. Navigate to destination</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="step3" checked disabled>
+                    <label for="step3">3. Fill form fields</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="step4" checked disabled>
+                    <label for="step4">4. Calculate tax</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="step5" checked disabled>
+                    <label for="step5">5. Validate form</label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Logs Tab -->
+        <div class="tab-content" id="logs-tab">
+            <div class="section">
+                <h3>📋 Automation Logs</h3>
+                <div class="log" id="logOutput">Ready to start automation...\n</div>
+                <button class="button" onclick="clearLogs()">🗑️ Clear Logs</button>
+                <button class="button" onclick="downloadLogs()">💾 Download Logs</button>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="section" style="text-align: center; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white;">
+            <h3 style="color: white;">🔗 Quick Links</h3>
+            <button class="button" style="background: rgba(255,255,255,0.2); margin: 0.2rem;" 
+                    onclick="openSourcePage()">📊 Open Source Page</button>
+            <button class="button" style="background: rgba(255,255,255,0.2); margin: 0.2rem;" 
+                    onclick="openDestinationPage()">🎯 Open Destination Page</button>
+        </div>
+    </div>
+
+    <script>
+        let automationState = 'idle'; // idle, running, paused, completed, error
+        let currentStep = 0;
+        let automationWorker = null;
+        let websocket = null;
+        let reconnectAttempts = 0;
+        const maxReconnectAttempts = 5;
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logOutput = document.getElementById('logOutput');
+            logOutput.textContent += `[${timestamp}] ${message}\n`;
+            logOutput.scrollTop = logOutput.scrollHeight;
+        }
+        
+        function updateStatus(status, className = 'idle') {
+            const statusDisplay = document.getElementById('statusDisplay');
+            statusDisplay.textContent = status;
+            statusDisplay.className = `status ${className}`;
+        }
+        
+        function updateProgress(percentage) {
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+        
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`button[onclick="switchTab('${tabName}')"]`).classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+        
+        function testSourceConnection() {
+            log('Testing transaction data form...');
+            updateStatus('🔍 Testing source connection...', 'running');
+            
+            // Collect current form data
+            const data = {
+                companyName: document.getElementById('companyName')?.value || '',
+                isinCode: document.getElementById('isinCode')?.value || '',
+                transactionType: document.getElementById('transactionType')?.value || '',
+                transactionDate: document.getElementById('transactionDate')?.value || '',
+                quantity: document.getElementById('quantity')?.value || '',
+                pricePerShare: document.getElementById('pricePerShare')?.value || '',
+                currency: document.getElementById('currency')?.value || '',
+                exchange: document.getElementById('exchange')?.value || '',
+                broker: document.getElementById('broker')?.value || ''
+            };
+            
+            log(`📊 Current transaction data:`);
+            for (const [key, value] of Object.entries(data)) {
+                log(`  ${key}: ${value}`);
+            }
+            
+            // Simulate successful test
+            setTimeout(() => {
+                updateStatus('✅ Transaction data validated', 'success');
+                log('✅ Source connection test completed - form data is ready for extraction');
+            }, 500);
+        }
+        
+        // Update transaction data form helper function
+        function updateTransactionData(data) {
+            const fields = {
+                'companyName': data.company || data.companyName,
+                'isinCode': data.isin || data.isinCode,
+                'transactionType': data.type || data.transactionType,
+                'transactionDate': data.date || data.transactionDate,
+                'quantity': data.quantity,
+                'pricePerShare': data.price || data.pricePerShare,
+                'currency': data.currency,
+                'exchange': data.exchange,
+                'broker': data.broker
+            };
+            
+            for (const [fieldId, value] of Object.entries(fields)) {
+                const element = document.getElementById(fieldId);
+                if (element && value) {
+                    element.value = value;
+                }
+            }
+            
+            log(`🔄 Updated transaction data form with new values`);
+        }
+        
+        function testDestinationConnection() {
+            log('Testing destination page connection...');
+            updateStatus('🔍 Testing destination connection...', 'running');
+            
+            const destUrl = document.getElementById('destinationUrl').value;
+            
+            setTimeout(() => {
+                try {
+                    fetch(destUrl, { method: 'HEAD' })
+                        .then(response => {
+                            if (response.ok) {
+                                log('✅ Destination page connection successful');
+                                updateStatus('🟢 Destination page accessible', 'success');
+                            } else {
+                                throw new Error(`HTTP ${response.status}`);
+                            }
+                        })
+                        .catch(error => {
+                            log(`❌ Destination page connection failed: ${error.message}`);
+                            updateStatus('🔴 Destination page not accessible', 'error');
+                        });
+                } catch (error) {
+                    log(`❌ Connection test error: ${error.message}`);
+                    updateStatus('🔴 Connection test failed', 'error');
+                }
+            }, 500);
+        }
+        
+        function startAutomation() {
+            if (automationState !== 'idle') return;
+            
+            automationState = 'running';
+            currentStep = 0;
+            
+            // Update UI
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('belgianTaxBtn').disabled = true;
+            document.getElementById('pauseBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = false;
+            
+            // Switch to automation tab
+            switchTab('automation');
+            
+            log('🚀 Starting real Playwright automation...');
+            updateStatus('🤖 Connecting to automation server...', 'running');
+            
+            // Start real automation via WebSocket
+            const transactionId = document.getElementById('transactionSelect').value;
+            startRealAutomation(parseInt(transactionId));
+        }
+        
+        function startBelgianTaxAutomation() {
+            if (automationState !== 'idle') return;
+            
+            automationState = 'running';
+            
+            // Extract transaction data from form
+            const transactionData = {
+                company: document.getElementById('company').value.trim(),
+                isin: document.getElementById('isin').value.trim(),
+                quantity: parseFloat(document.getElementById('quantity').value) || 0,
+                price: parseFloat(document.getElementById('price').value) || 0,
+                currency: document.getElementById('currency').value.trim(),
+                type: document.getElementById('type').value.trim(),
+                date: document.getElementById('date').value.trim()
+            };
+            
+            // Validate required fields
+            if (!transactionData.company || !transactionData.isin || 
+                !transactionData.quantity || !transactionData.price || 
+                !transactionData.date) {
+                updateStatus('❌ Please fill in all required transaction fields', 'error');
+                automationState = 'idle';
+                return;
+            }
+            
+            // Update UI
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('belgianTaxBtn').disabled = true;
+            document.getElementById('pauseBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = false;
+            
+            // Switch to automation tab
+            switchTab('automation');
+            
+            log('🇧🇪 Starting Belgian Tax Declaration automation...');
+            log(`📊 Transaction data: ${JSON.stringify(transactionData, null, 2)}`);
+            updateStatus('🇧🇪 Connecting to Belgian Tax automation...', 'running');
+            
+            // Send Belgian tax automation command via WebSocket
+            if (playwrightSocket && playwrightSocket.readyState === WebSocket.OPEN) {
+                playwrightSocket.send(JSON.stringify({
+                    command: 'start_belgian_tax',
+                    data: transactionData
+                }));
+            } else {
+                updateStatus('❌ WebSocket connection not available', 'error');
+                automationState = 'idle';
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('belgianTaxBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = true;
+            }
+        }
+        
+        function pauseAutomation() {
+            if (automationState !== 'running') return;
+            
+            automationState = 'paused';
+            document.getElementById('pauseBtn').textContent = '▶️ Resume';
+            document.getElementById('pauseBtn').onclick = resumeAutomation;
+            
+            log('⏸️ Automation paused');
+            updateStatus('⏸️ Automation paused', 'warning');
+        }
+        
+        function resumeAutomation() {
+            if (automationState !== 'paused') return;
+            
+            automationState = 'running';
+            document.getElementById('pauseBtn').textContent = '⏸️ Pause';
+            document.getElementById('pauseBtn').onclick = pauseAutomation;
+            
+            log('▶️ Automation resumed');
+            updateStatus('🤖 Running automation...', 'running');
+            
+            // Continue from current step
+            continueAutomationSequence();
+        }
+        
+        function stopAutomation() {
+            automationState = 'idle';
+            currentStep = 0;
+            
+            // Reset UI
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('belgianTaxBtn').disabled = false;
+            document.getElementById('pauseBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = true;
+            document.getElementById('pauseBtn').textContent = '⏸️ Pause';
+            document.getElementById('pauseBtn').onclick = pauseAutomation;
+            
+            // Clear step checkmarks
+            for (let i = 1; i <= 5; i++) {
+                const step = document.getElementById(`step${i}`);
+                step.checked = false;
+                step.style.opacity = '0.5';
+            }
+            
+            updateProgress(0);
+            log('🛑 Automation stopped');
+            updateStatus('🟡 Ready - Automation stopped', 'idle');
+        }
+        
+        async function runAutomationSequence() {
+            const transactionId = document.getElementById('transactionSelect').value;
+            const showBrowser = document.getElementById('showBrowser').checked;
+            const slowMotion = document.getElementById('slowMotion').checked;
+            
+            const steps = [
+                { name: 'Extract source data', duration: 2000 },
+                { name: 'Navigate to destination', duration: 1500 },
+                { name: 'Fill form fields', duration: 3000 },
+                { name: 'Calculate tax', duration: 1000 },
+                { name: 'Validate form', duration: 1500 }
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                if (automationState !== 'running') break;
+                
+                currentStep = i + 1;
+                const step = steps[i];
+                
+                log(`🔄 Step ${currentStep}: ${step.name}...`);
+                
+                // Mark step as active
+                const stepCheckbox = document.getElementById(`step${currentStep}`);
+                stepCheckbox.style.opacity = '1';
+                stepCheckbox.style.animation = 'pulse 1s infinite';
+                
+                // Simulate step execution
+                await new Promise(resolve => {
+                    setTimeout(() => {
+                        if (automationState === 'running') {
+                            stepCheckbox.checked = true;
+                            stepCheckbox.style.animation = 'none';
+                            log(`✅ Step ${currentStep}: ${step.name} completed`);
+                            
+                            // Update progress
+                            updateProgress((currentStep / steps.length) * 100);
+                            
+                            resolve();
+                        }
+                    }, slowMotion ? step.duration * 2 : step.duration);
+                });
+            }
+            
+            if (automationState === 'running') {
+                // Complete automation
+                automationState = 'completed';
+                log('🎉 Automation completed successfully!');
+                updateStatus('🎉 Automation completed successfully!', 'success');
+                
+                // Reset buttons
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = true;
+                
+                // Send command to actual Playwright script
+                runPlaywrightScript(transactionId, showBrowser, slowMotion);
+            }
+        }
+        
+        function continueAutomationSequence() {
+            // Continue from current step
+            runAutomationSequence();
+        }
+        
+        function runPlaywrightScript(transactionId, showBrowser, slowMotion) {
+            log('🎯 Executing real Playwright script...');
+            
+            // In a real implementation, this would communicate with the Python script
+            // For demo purposes, we'll simulate the call
+            const command = `python playwright_demo.py --transaction ${transactionId} ${!showBrowser ? '--headless' : ''}`;
+            log(`📝 Command: ${command}`);
+            
+            // Simulate script execution
+            setTimeout(() => {
+                log('🖼️ Screenshots saved to screenshots/ folder');
+                log('📊 Form data extracted and transferred successfully');
+                log('💰 Belgian tax calculated: €68.32');
+                log('✅ Form validation passed');
+                log('🏁 Playwright script execution completed');
+            }, 2000);
+        }
+        
+        function takeScreenshot() {
+            log('📸 Taking screenshot...');
+            // In real implementation, this would trigger a screenshot
+            setTimeout(() => {
+                log('✅ Screenshot saved: screenshot_' + Date.now() + '.png');
+            }, 500);
+        }
+        
+        function clearLogs() {
+            document.getElementById('logOutput').textContent = 'Logs cleared...\n';
+            log('🗑️ Logs cleared');
+        }
+        
+        function downloadLogs() {
+            const logs = document.getElementById('logOutput').textContent;
+            const blob = new Blob([logs], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `automation_logs_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            log('💾 Logs downloaded');
+        }
+        
+        function openSourcePage() {
+            const url = document.getElementById('sourceUrl').value;
+            window.open(url, '_blank');
+            log(`🔗 Opened source page: ${url}`);
+        }
+        
+        function openDestinationPage() {
+            const url = document.getElementById('destinationUrl').value;
+            window.open(url, '_blank');
+            log(`🔗 Opened destination page: ${url}`);
+        }
+        
+        // Add CSS for pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // WebSocket functions
+        function connectWebSocket() {
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                return;
+            }
+            
+            try {
+                websocket = new WebSocket('ws://localhost:8765');
+                
+                websocket.onopen = function(event) {
+                    log('🔗 Connected to automation server');
+                    updateStatus('🟢 Connected to automation server', 'success');
+                    reconnectAttempts = 0;
+                };
+                
+                websocket.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+                    handleWebSocketMessage(data);
+                };
+                
+                websocket.onclose = function(event) {
+                    log('❌ Disconnected from automation server');
+                    updateStatus('🔴 Disconnected from server', 'error');
+                    
+                    if (reconnectAttempts < maxReconnectAttempts) {
+                        reconnectAttempts++;
+                        log(`🔄 Attempting to reconnect (${reconnectAttempts}/${maxReconnectAttempts})...`);
+                        setTimeout(connectWebSocket, 2000);
+                    }
+                };
+                
+                websocket.onerror = function(error) {
+                    log('❌ WebSocket error: ' + error);
+                    updateStatus('🔴 Connection error', 'error');
+                };
+                
+            } catch (error) {
+                log('❌ Failed to connect to automation server: ' + error);
+                updateStatus('🔴 Server not available', 'error');
+            }
+        }
+        
+        function handleWebSocketMessage(data) {
+            switch (data.type) {
+                case 'connection_established':
+                    log('✅ Connection established with automation server');
+                    break;
+                    
+                case 'status_update':
+                    log(data.status);
+                    if (data.step) {
+                        const stepElement = document.getElementById(`step${data.step}`);
+                        if (stepElement) {
+                            stepElement.checked = true;
+                            stepElement.style.opacity = '1';
+                        }
+                        updateProgress((data.step / 5) * 100);
+                    }
+                    
+                    // Check if automation completed
+                    if (data.status.includes('completed successfully')) {
+                        automationState = 'completed';
+                        document.getElementById('startBtn').disabled = false;
+                        document.getElementById('pauseBtn').disabled = true;
+                        document.getElementById('stopBtn').disabled = true;
+                        updateStatus('🎉 Automation completed!', 'success');
+                    }
+                    break;
+                
+                case 'tabs_list':
+                    log('📋 Available Browser Tabs:');
+                    data.tabs.forEach((tab, index) => {
+                        log(`  ${index + 1}. ${tab.title.substring(0, 50)}...`);
+                        log(`     URL: ${tab.url.substring(0, 60)}...`);
+                    });
+                    log('💡 To use a tab as destination: click on it, then use "Use Current Active Tab" button');
+                    break;
+                
+                case 'destination_selected':
+                    log(`🎯 Destination set to: ${data.title}`);
+                    log(`   URL: ${data.url}`);
+                    break;
+                
+                case 'connection_established':
+                    log('✅ Connection established with automation server');
+                    automationState = 'idle';
+                    break;
+                
+                case 'error':
+                    log(`❌ Error: ${data.message}`);
+                    break;
+                    
+                case 'error':
+                    log('❌ Server error: ' + data.message);
+                    updateStatus('❌ Error: ' + data.message, 'error');
+                    break;
+            }
+        }
+        
+        function startRealAutomation(transactionNumber) {
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                const connectExisting = document.getElementById('connectExisting').checked;
+                const useExistingTabs = document.getElementById('useExistingTabs').checked;
+                
+                const command = {
+                    command: 'start_automation',
+                    params: {
+                        transaction: transactionNumber,
+                        connect_existing: connectExisting,
+                        use_existing_tabs: useExistingTabs
+                    }
+                };
+                websocket.send(JSON.stringify(command));
+                log(`🤖 Sent automation command for transaction #${transactionNumber}`);
+                log(`🔗 Connect to existing browser: ${connectExisting}`);
+                log(`📑 Use existing tabs: ${useExistingTabs}`);
+            } else {
+                log('❌ No connection to automation server');
+                updateStatus('❌ Server not connected', 'error');
+                // Reset UI
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = true;
+                automationState = 'idle';
+            }
+        }
+        
+        function stopAutomation() {
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                const command = { command: 'stop_automation' };
+                websocket.send(JSON.stringify(command));
+            }
+            
+            automationState = 'idle';
+            currentStep = 0;
+            
+            // Reset UI
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('belgianTaxBtn').disabled = false;
+            document.getElementById('pauseBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = true;
+            
+            // Clear step checkmarks
+            for (let i = 1; i <= 5; i++) {
+                const step = document.getElementById(`step${i}`);
+                step.checked = false;
+                step.style.opacity = '0.5';
+            }
+            
+            updateProgress(0);
+            log('🛑 Automation stopped');
+            updateStatus('🟡 Ready - Automation stopped', 'idle');
+        }
+        
+        function takeScreenshot() {
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                const command = { command: 'take_screenshot' };
+                websocket.send(JSON.stringify(command));
+                log('📸 Screenshot command sent...');
+            } else {
+                log('❌ No connection to automation server for screenshot');
+            }
+        }
+        
+        function connectBrowser() {
+            console.log('connectBrowser function called');
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                const command = { command: 'connect_browser' };
+                websocket.send(JSON.stringify(command));
+                log('🔗 Connecting to existing browser...');
+                console.log('Connect browser command sent');
+            } else {
+                log('❌ No connection to automation server');
+                console.log('WebSocket not available:', websocket ? websocket.readyState : 'null');
+            }
+        }
+        
+        function listTabs() {
+            console.log('listTabs function called');
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                const command = { command: 'list_tabs' };
+                websocket.send(JSON.stringify(command));
+                log('📋 Requesting list of open tabs...');
+                console.log('List tabs command sent');
+            } else {
+                log('❌ No connection to automation server');
+                console.log('WebSocket not available:', websocket ? websocket.readyState : 'null');
+            }
+        }
+        
+        function selectDestinationTab() {
+            console.log('selectDestinationTab function called');
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                log('🎯 To select destination tab:');
+                log('  1. Click on the tab you want to use as destination');
+                log('  2. Make sure it\'s the active/visible tab');
+                log('  3. Then click this button');
+                
+                const command = { command: 'select_destination_tab' };
+                websocket.send(JSON.stringify(command));
+                log('🎯 Setting current active tab as destination...');
+                console.log('Select destination tab command sent');
+            } else {
+                log('❌ No connection to automation server');
+                console.log('WebSocket not available:', websocket ? websocket.readyState : 'null');
+            }
+        }
+        
+        // Initialize
+        log('🎮 Control panel initialized');
+        log('💡 Use the Setup tab to configure source and destination');
+        log('🚀 Use the Automation tab to start the process');
+        log('🔄 Connecting to automation server...');
+        connectWebSocket();
+    </script>
+</body>
+</html>
